@@ -159,7 +159,7 @@ reader of the article who wants to reproduce a figure.
   plain minimax and against its own promise, and reproducibility
 - Exits non-zero with a message on failure
 **Status:** Complete (grown in every phase)
-**Notes:** AV-002, AV-003, AV-005. About 22 seconds. Referenced by: F-001.
+**Notes:** AV-002, AV-003, AV-005. About 13 seconds (22 before the speed-up of 2026-12-20). Referenced by: F-001.
 
 ### F-017 Stage 5 batch
 **Priority:** Should

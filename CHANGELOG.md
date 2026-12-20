@@ -34,6 +34,15 @@ author. Stage 6 may start once they are settled (D-020).
   in `results/stage5_seed2/` as the evidence
 
 ### Changed
+- The simulator is about 1.7 times faster for the counting players, with every
+  figure unchanged: a cell's bonuses are worked out once per cell
+  (`Board::cellBonus`) rather than once per tile and rotation; the counter
+  finds a tile's best untouched cell from a per-decision ordering and counts
+  its own fits by subtracting the cells a move affects; the draw inference
+  tests the fit alone. Checked against the previous build on all experiments,
+  presets, tile sets and players, the self-test, BUILD.md's regression
+  figures, and three full stage 5 runs (`tiles56_wikipedia`, `open_random`,
+  `tiles76_pressman`), which reproduce `results/stage5/` byte for byte
 - `scripts/run_stage5.sh` takes a seed as an optional third argument (default 1,
   which keeps the old paths); any other seed writes to its own folder and
   merged CSV, so a rerun never overwrites the seed 1 results

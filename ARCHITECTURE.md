@@ -129,3 +129,10 @@ appended to a CSV. No logging beyond that.
 cores): greedy against random about 0.25 ms; inferrer against greedy about 0.7
 ms; planner against inferrer about 1.2 ms; rollout at 40 samples and 8 turns
 against the planner about 20 to 30 ms. The self-test takes about 22 seconds.
+These figures predate the speed-up of 2026-12-20, which made the counting
+players and the self-test about 1.7 times faster (the self-test now takes
+about 13 seconds on the author's machine) without changing any result: a
+cell's hexagon, bridge and two-sided bonus is worked out once per cell, not
+once per tile and rotation (`Board::cellBonus`); the counter finds each
+unseen tile's best untouched cell from a per-decision ordering instead of a
+full scan; and the draw inference tests the fit alone.

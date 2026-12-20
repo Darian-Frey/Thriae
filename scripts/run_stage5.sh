@@ -18,7 +18,8 @@
 # Each run is single-threaded, so `jobs` cores are used.
 #
 # Each run is the full ladder (six head-to-heads) plus the all-greedy table,
-# under one rule variation. Roughly 2.5 minutes per run per core at 5000 games.
+# under one rule variation. Roughly 1.5 minutes per run per core at 5000 games
+# (2.5 before the speed-up of 2026-12-20).
 #
 # Every variation is relative to the wikipedia preset, the default when stage 5
 # was run (2026-12-20). Since D-024 the default is pressman, so each run starts

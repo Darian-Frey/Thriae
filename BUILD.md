@@ -30,7 +30,7 @@ line; the results are the same, only slower.
 ## Test
 
 ```bash
-build/triominoes_sim --selftest        # about 22 seconds; prints "self-test passed"
+build/triominoes_sim --selftest        # about 13 seconds; prints "self-test passed"
 ```
 
 ## Regression check

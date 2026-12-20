@@ -19,9 +19,12 @@ stage 5 proposed are waiting for the author.
 ## Current state
 
 - `src/triominoes_sim.cpp` — the whole simulator, about 2 100 lines. Works;
-  the self-test passes. Changed once since the chat session, on 2026-12-20, to
-  make `pressman` the default (D-024; md5 `5cc91bfa9db35ca8da344329fc01f9fc`).
-  No preset changed; `--rules wikipedia` reproduces every earlier figure.
+  the self-test passes. Changed twice since the chat session, both on
+  2026-12-20: to make `pressman` the default (D-024; md5
+  `5cc91bfa9db35ca8da344329fc01f9fc`, the build behind R-12 and R-13), and a
+  speed-up of about 1.7 times that changes no figure (ARCHITECTURE.md,
+  Performance). No preset changed; `--rules wikipedia` reproduces every
+  earlier figure.
   - Engine, rule presets (`pressman` default, `wikipedia`, `goliath`, `race`),
     56- and 76-tile sets: complete.
   - Players random, greedy, counter, inferrer, flexible, planner, rollout:
@@ -130,7 +133,7 @@ draws one tile and the turn ends (D-013); the licence is MIT (D-018).
 ```bash
 mkdir -p build
 g++ -O2 -ffp-contract=off -std=c++17 -pthread -o build/triominoes_sim src/triominoes_sim.cpp
-build/triominoes_sim --selftest                                    # ~22 s
+build/triominoes_sim --selftest                                    # ~13 s
 build/triominoes_sim --exp ladder --games 1500 --out none | grep wins   # compare with BUILD.md
 python3 tools/check_xrefs.py
 ```

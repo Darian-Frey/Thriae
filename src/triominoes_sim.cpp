@@ -19,6 +19,7 @@
 // real tiles. A tile may be rotated but never flipped.
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -281,32 +282,63 @@ struct Board {
     }
     bool isFilled(Cell c) const { return filled[c.i][c.j][c.up]; }
 
-    // Fills in hexes/bridge/score. Returns false if the placement is illegal.
-    // Assumes the cell is empty and (unless the board is empty) on the frontier.
-    bool evaluate(Move& m, int tileSum) const {
+    // What a tile placed in an empty cell would earn on top of its own value.
+    // Hexagons, bridge and two sides depend on the cell and the tiles around it,
+    // never on which tile goes in or how it is turned, so callers that try many
+    // tiles in one cell work this out once (bestInCell, legalMoves, the counter).
+    struct CellBonus { int hexes; bool bridge; bool twoSide; int points; };
+    CellBonus cellBonus(Cell c) const {
         Pt p[3];
-        cornersOf(m.cell, p);
-        for (int k = 0; k < 3; ++k) {
-            int8_t cur = point[p[k].i][p[k].j];
-            if (cur != UNSET && cur != m.v[k]) return false;
-        }
+        cornersOf(c, p);
         Cell nb[3];
-        neighboursOf(m.cell, nb);
+        neighboursOf(c, nb);
         int shared = 0, sharedIdx = -1;
         for (int k = 0; k < 3; ++k)
             if (isFilled(nb[k])) { ++shared; sharedIdx = k; }
+        CellBonus cb;
         // Bridge: one matched side, and the opposite corner already touches a tile.
-        m.bridge = (shared == 1 && point[p[sharedIdx].i][p[sharedIdx].j] != UNSET);
-        m.hexes = 0;
+        cb.bridge = (shared == 1 && point[p[sharedIdx].i][p[sharedIdx].j] != UNSET);
+        cb.hexes = 0;
         for (int k = 0; k < 3; ++k) {
             Cell around[6];
             cellsAround(p[k], around);
             int count = 0;
             for (int q = 0; q < 6; ++q) count += isFilled(around[q]);
-            if (count == 5) ++m.hexes;  // this tile would be the sixth
+            if (count == 5) ++cb.hexes;  // this tile would be the sixth
         }
-        m.twoSide = (shared >= 2 && m.hexes == 0);
-        m.score = tileSum + R.hex[m.hexes] + (m.bridge ? R.bridge : 0) + (m.twoSide ? R.twoSide : 0);
+        cb.twoSide = (shared >= 2 && cb.hexes == 0);
+        cb.points = R.hex[cb.hexes] + (cb.bridge ? R.bridge : 0) + (cb.twoSide ? R.twoSide : 0);
+        return cb;
+    }
+    // The numbers already on a cell's corners (UNSET where none), clockwise.
+    void cornerValues(Cell c, int8_t want[3]) const {
+        Pt p[3];
+        cornersOf(c, p);
+        for (int k = 0; k < 3; ++k) want[k] = point[p[k].i][p[k].j];
+    }
+    // Whether tile t fits corners `want` in any rotation.
+    static bool fitsSomeRotation(const int8_t want[3], const Tile& t) {
+        const int rotations = t.triple() ? 1 : 3;
+        for (int r = 0; r < rotations; ++r) {
+            bool ok = true;
+            for (int k = 0; k < 3 && ok; ++k) ok = want[k] == UNSET || want[k] == t.n[(k + r) % 3];
+            if (ok) return true;
+        }
+        return false;
+    }
+
+    // Fills in hexes/bridge/score. Returns false if the placement is illegal.
+    // Assumes the cell is empty and (unless the board is empty) on the frontier.
+    bool evaluate(Move& m, int tileSum) const {
+        int8_t want[3];
+        cornerValues(m.cell, want);
+        for (int k = 0; k < 3; ++k)
+            if (want[k] != UNSET && want[k] != m.v[k]) return false;
+        const CellBonus cb = cellBonus(m.cell);
+        m.bridge = cb.bridge;
+        m.hexes = cb.hexes;
+        m.twoSide = cb.twoSide;
+        m.score = tileSum + cb.points;
         return true;
     }
 
@@ -418,26 +450,26 @@ struct Board {
         for (int k = 0; k < 3; ++k) point[p[k].i][p[k].j] = u.old[k];
         filled[m.cell.i][m.cell.j][m.cell.up] = 0;
     }
-    // Best score a tile could get in one cell, or -1 if it does not fit.
+    // Best score a tile could get in one cell, or -1 if it does not fit. Every
+    // rotation that fits scores the same, since the bonuses belong to the cell.
     int bestInCell(Cell c, const Tile& t) const {
-        int best = -1, rotations = t.triple() ? 1 : 3;
-        for (int r = 0; r < rotations; ++r) {
-            Move m;
-            m.cell = c;
-            for (int k = 0; k < 3; ++k) m.v[k] = t.n[(k + r) % 3];
-            if (evaluate(m, tileValue(t)) && m.score > best) best = m.score;
-        }
-        return best;
+        int8_t want[3];
+        cornerValues(c, want);
+        return fitsSomeRotation(want, t) ? tileValue(t) + cellBonus(c).points : -1;
+    }
+    // The same for a cell whose corners and bonus the caller has already read.
+    static int bestInCell(const int8_t want[3], int bonusPoints, const Tile& t) {
+        return fitsSomeRotation(want, t) ? tileValue(t) + bonusPoints : -1;
     }
 
     // Every legal move for a hand of tile ids.
     void legalMoves(const std::vector<int>& hand, std::vector<Move>& out) const {
         out.clear();
         for (const Cell& c : frontier) {
-            Pt p[3];
-            cornersOf(c, p);
             int8_t want[3];
-            for (int k = 0; k < 3; ++k) want[k] = point[p[k].i][p[k].j];
+            cornerValues(c, want);
+            bool haveBonus = false;
+            CellBonus cb;
             for (int h = 0; h < (int)hand.size(); ++h) {
                 const Tile& t = gTiles[hand[h]];
                 int rotations = t.triple() ? 1 : 3;
@@ -449,9 +481,14 @@ struct Board {
                         if (want[k] != UNSET && want[k] != m.v[k]) { ok = false; break; }
                     }
                     if (!ok) continue;
+                    if (!haveBonus) { cb = cellBonus(c); haveBonus = true; }
                     m.handIdx = h;
                     m.cell = c;
-                    if (evaluate(m, tileValue(t))) out.push_back(m);
+                    m.hexes = cb.hexes;
+                    m.bridge = cb.bridge;
+                    m.twoSide = cb.twoSide;
+                    m.score = tileValue(t) + cb.points;
+                    out.push_back(m);
                 }
             }
         }
@@ -566,14 +603,38 @@ static int chooseCounter(const View& v, const std::vector<Move>& moves, std::mt1
     for (int f = 0; f < F; ++f) {
         const Cell& c = b.frontier[f];
         frontIdx[c.i][c.j][c.up] = (int16_t)f;
-        for (int u = 0; u < n; ++u) base[(size_t)u * F + f] = (int16_t)b.bestInCell(c, gTiles[unseen[u]]);
-        for (int o = 0; o < H; ++o) ownBase[(size_t)o * F + f] = (int16_t)b.bestInCell(c, gTiles[v.hand[o]]);
+        int8_t want[3];
+        b.cornerValues(c, want);
+        const int bonus = b.cellBonus(c).points;
+        for (int u = 0; u < n; ++u) base[(size_t)u * F + f] = (int16_t)Board::bestInCell(want, bonus, gTiles[unseen[u]]);
+        for (int o = 0; o < H; ++o) ownBase[(size_t)o * F + f] = (int16_t)Board::bestInCell(want, bonus, gTiles[v.hand[o]]);
     }
+    // Each unseen tile's fitting cells, best score first, so that a move's
+    // best untouched cell is the first entry the move does not affect; and how
+    // many cells each tile in hand fits, so a move need only subtract the cells
+    // it affects. Both give exactly the integers a full scan would.
+    static thread_local std::vector<int16_t> order;
+    static thread_local std::vector<int> orderLen, ownFitsAll;
+    order.resize((size_t)n * F);
+    orderLen.assign(n, 0);
+    for (int u = 0; u < n; ++u) {
+        const int16_t* row = &base[(size_t)u * F];
+        int16_t* ord = &order[(size_t)u * F];
+        int L = 0;
+        for (int f = 0; f < F; ++f)
+            if (row[f] >= 0) ord[L++] = (int16_t)f;
+        std::sort(ord, ord + L, [row](int16_t a, int16_t b2) { return row[a] > row[b2]; });
+        orderLen[u] = L;
+    }
+    ownFitsAll.assign(H, 0);
+    for (int o = 0; o < H; ++o)
+        for (int f = 0; f < F; ++f) ownFitsAll[o] += ownBase[(size_t)o * F + f] >= 0;
 
     double bestValue = -1e18;
     int pick = 0, ties = 0;
     std::vector<int> scores;
     std::vector<uint8_t> skip(F);
+    int skipList[19], nSkip = 0;  // the frontier cells a move affects: its own and up to 18 around it
     for (int k = 0; k < (int)moves.size(); ++k) {
         const Move& m = moves[k];
         double value;
@@ -587,8 +648,10 @@ static int chooseCounter(const View& v, const std::vector<Move>& moves, std::mt1
         } else {
             Board::Undo undo = b.tempPlace(m);
             // Only cells touching one of the new tile's corners can change.
-            std::fill(skip.begin(), skip.end(), 0);
-            if (F) skip[frontIdx[m.cell.i][m.cell.j][m.cell.up]] = 1;
+            for (int q = 0; q < nSkip; ++q) skip[skipList[q]] = 0;
+            nSkip = 0;
+            auto skipCell = [&](int f) { if (!skip[f]) { skip[f] = 1; skipList[nSkip++] = f; } };
+            if (F) skipCell(frontIdx[m.cell.i][m.cell.j][m.cell.up]);
             Cell live[18];
             int nLive = 0;
             Pt p[3];
@@ -604,11 +667,17 @@ static int chooseCounter(const View& v, const std::vector<Move>& moves, std::mt1
                         dup |= (live[q].i == c.i && live[q].j == c.j && live[q].up == c.up);
                     if (dup) continue;
                     int16_t f = frontIdx[c.i][c.j][c.up];
-                    if (f >= 0) skip[f] = 1;
+                    if (f >= 0) skipCell(f);
                     Cell nb[3];
                     neighboursOf(c, nb);
                     if (b.isFilled(nb[0]) || b.isFilled(nb[1]) || b.isFilled(nb[2])) live[nLive++] = c;
                 }
+            }
+            int8_t liveWant[18][3];
+            int liveBonus[18];
+            for (int q = 0; q < nLive; ++q) {
+                b.cornerValues(live[q], liveWant[q]);
+                liveBonus[q] = b.cellBonus(live[q]).points;
             }
             scores.clear();
             int kAll = 0;
@@ -616,9 +685,11 @@ static int chooseCounter(const View& v, const std::vector<Move>& moves, std::mt1
             for (int u = 0; u < n; ++u) {
                 int best = -1;
                 const int16_t* row = &base[(size_t)u * F];
-                for (int f = 0; f < F; ++f)
-                    if (!skip[f] && row[f] > best) best = row[f];
-                for (int q = 0; q < nLive; ++q) best = std::max(best, b.bestInCell(live[q], gTiles[unseen[u]]));
+                const int16_t* ord = &order[(size_t)u * F];
+                for (int t = 0; t < orderLen[u]; ++t)
+                    if (!skip[ord[t]]) { best = row[ord[t]]; break; }
+                for (int q = 0; q < nLive; ++q)
+                    best = std::max(best, Board::bestInCell(liveWant[q], liveBonus[q], gTiles[unseen[u]]));
                 if (best < 0) continue;
                 ++kAll;
                 sumAll += best;
@@ -627,10 +698,10 @@ static int chooseCounter(const View& v, const std::vector<Move>& moves, std::mt1
             double ownPlayable = 0;
             for (int o = 0; o < H; ++o) {
                 if (o == m.handIdx) continue;
-                int fits = 0;
+                int fits = ownFitsAll[o];
                 const int16_t* row = &ownBase[(size_t)o * F];
-                for (int f = 0; f < F; ++f) fits += !skip[f] && row[f] >= 0;
-                for (int q = 0; q < nLive; ++q) fits += b.bestInCell(live[q], gTiles[v.hand[o]]) >= 0;
+                for (int q = 0; q < nSkip; ++q) fits -= row[skipList[q]] >= 0;
+                for (int q = 0; q < nLive; ++q) fits += Board::fitsSomeRotation(liveWant[q], gTiles[v.hand[o]]);
                 if (fits) ownPlayable += gDecay > 0.0 ? 1.0 - std::pow(gDecay, fits) : 1.0;
             }
             b.undo(m, undo);
@@ -1224,11 +1295,14 @@ static RoundResult playRound(uint64_t seed, const std::vector<Strategy>& strat, 
             // Everyone can see this player has nothing that fits. Whatever
             // they still hold after this turn fits nowhere on today's board.
             fresh[cur] = 0;
+            static thread_local std::vector<std::array<int8_t, 3>> wants;
+            wants.resize(board.frontier.size());
+            for (size_t f = 0; f < board.frontier.size(); ++f) board.cornerValues(board.frontier[f], wants[f].data());
             for (int id = 0; id < gNumTiles; ++id) {
                 ruledOut[cur][id] = 0;
                 if (seen[id]) continue;
-                for (const Cell& c : board.frontier)
-                    if (board.bestInCell(c, gTiles[id]) >= 0) { ruledOut[cur][id] = 1; break; }
+                for (const auto& w : wants)
+                    if (Board::fitsSomeRotation(w.data(), gTiles[id])) { ruledOut[cur][id] = 1; break; }
             }
         }
         lastPlacer = -1;
