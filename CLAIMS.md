@@ -395,7 +395,7 @@ figures are from an early ad hoc run and the counter family models only the
 next player.
 
 **Reversal conditions.** Move to Supported when rerun and logged (ROADMAP
-Phase 6); Refuted if the falsification condition fires.
+Phase 6, planned in D-027); Refuted if the falsification condition fires.
 
 ### C-016 The game has had no published statistical analysis
 **Status:** Proposed

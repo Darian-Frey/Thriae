@@ -191,7 +191,8 @@ and the games are counted as independent for the binomial standard error. They
 share a deal, so the true error differs somewhat from the one printed.
 Zero-valued standard errors are also logged for a few metrics (BUG-006).
 **Detection.** Not implemented (would require per-seed aggregation in the game
-experiments, as the `rounds` experiment already does). Until then treat the
+experiments, as the `rounds` experiment already does). Planned for the stage 6
+`luck` experiment (D-027). Until then treat the
 game-level ± as approximate and prefer differences of several standard errors.
 **Related decisions.** D-004, D-011.
 **Related claims.** C-001.

@@ -89,14 +89,21 @@ Phases are append-only. Results for completed phases are in RESULTS.md.
 **Notes:** Run on the author's 16-core machine with g++ 13.3; the default run reproduced the stage 1 ladder exactly. The new claims were rerun under seed 100 000 000 (R-13), which makes them eligible for Supported; a first rerun under seed 2 shared almost every deal with seed 1 and is not evidence (BUG-011).
 
 ## Phase 6 — Luck against skill
-**Goal:** Say how much of an evening's result is luck.
-**Status:** Not started
+**Goal:** Say how much of an evening's result is luck: how often the better player comes out ahead, and how much of one game the tiles decide.
+**Status:** Planned (2026-12-20, D-027); not started
 **Features delivered:** F-018 (planned)
+**Design (D-027).** Rules `pressman` (the author's game, the default) as primary, with `wikipedia` alongside for the headline pairings so the figures join up with C-001 and stage 5. Pairings stand for people: random a beginner, greedy a casual player, planner a careful one; the headline is planner against greedy. An evening is assumed to be three games to 400 between two players, decided either by games won or by total points; both are reported for 1 to 10 games (the author may correct the assumption). Main runs from seed 1, so the new experiment can be checked against R-01 and R-12; headline figures confirmed at seed 100 000 000 (AV-007, BUG-011).
 **Deliverables:**
-- [ ] Games needed before the better player is reliably ahead, for several pairings
-- [ ] Effect of the 400 target (200 and 800 are already in the stage 5 batch)
-- [ ] Three to six players: re-run the ladder and log it (C-015 is Proposed until then)
-**Acceptance:** A table of "games to be 90% sure" by pairing and by player count, in RESULTS.md.
+- [ ] A. Games to be sure: `tools/stage6_series.py` turns a pairing's per-game win rate into the probability the stronger player is ahead after 1, 3, 5, 10, 20 and 50 games ("strictly ahead" and "at least level") and the games needed for 90% and 95%, carrying the standard error through. Applied to every pairing logged, including target 200/400/800 and draw penalty 0/5/10 from R-12 and R-13 (seeds pooled)
+- [ ] A check that independent games make that arithmetic exact: one pairing's series simulated directly and compared
+- [ ] B. `--exp luck`: the ladder's games with both seatings of each deal kept together, classifying each deal as won by the better player from both seats (skill decided), by the weaker from both (luck beat skill), or by the same seat (the deal decided). Per-deal standard errors (AV-014) and per-game point totals for the points-total evening. Must reproduce R-12's win rates exactly under seed 1; existing experiments unchanged
+- [ ] B baseline: greedy against greedy, where every deal is decided by the deal or split
+- [ ] B across settings: target 200/400/800, draw penalty 0/5/10, both presets
+- [ ] C. Three to six players: logged ladder runs for greedy/random, inferrer/greedy and planner/inferrer; settles C-015 (the counting players model only the next player, so their edge may be understated)
+- [ ] The rollout player against the planner, two players only
+- [ ] `scripts/run_stage6.sh` writing to `results/stage6/`; analysis in a new RESULTS.md section; new claims at Proposed
+**Acceptance:** A table of "games to be 90% sure" by pairing and by player count, and the share of games the deal decides by pairing, both in RESULTS.md with sources; the `luck` experiment's win rates match R-12 to the last digit under seed 1; headline figures confirmed on a fresh seed.
+**Notes:** Expected cost with the threaded build: two-player runs take seconds, rollout against planner at 10 000 games under a minute, six players a few minutes each; the whole stage under half an hour of computing.
 
 ## Phase 7 — Robustness
 **Goal:** Make sure the findings are about the game and not about beating greedy.

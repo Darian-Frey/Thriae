@@ -66,11 +66,12 @@ stage 5 proposed are waiting for the author.
 **Stage 5 is finished: analysed (R-12), confirmed on a fresh seed (R-13) and
 its claims adjudicated (D-025). Next: stage 6, luck against skill.**
 
-1. Stage 6 (F-018, ROADMAP Phase 6): how many games before the better player
-   is reliably ahead, and how much of an evening's result is luck. D-020 lets
-   it start. The draw penalty and the target set the size of the skill edge
-   (C-021), so they are the natural settings to vary. Plan the stage with the
-   author before running it.
+1. Stage 6 (F-018, ROADMAP Phase 6), planned in D-027: games-to-be-sure from
+   win rates (`tools/stage6_series.py`), a new `--exp luck` that counts which
+   deals skill decides and which the deal decides, and three to six players.
+   `pressman` primary; planner against greedy is the headline. The "evening"
+   (three games to 400, two players) is an assumption the author may correct.
+   Next step: build `--exp luck`; its win rates must equal R-12's under seed 1.
 2. Any fresh-seed run must use a seed far from 1 and from 1 ± 0x1000000, such
    as 100 000 000: nearby seeds share almost every deal, and the seeding stays
    as it is (BUG-011, D-026).

@@ -799,3 +799,44 @@ to the seed must be checked for overlap in the same way.
 **Reversal conditions.** A change that alters play for every seed anyway (a
 rules or engine fix that invalidates the logged figures); then fix the
 seeding in the same change.
+
+### D-027 Design of stage 6, luck against skill
+**Decided:** 2026-12-20
+**Recorded:** 2026-12-20
+**Status:** Accepted
+**Authors:** Shane Hartley (decision), Claude (proposal)
+**Related:** F-018, C-001, C-015, C-021, R-12, R-13, AV-007, AV-014, BUG-011, D-020, D-024
+
+**Context.** Stage 6 asks how much of an evening's result is luck. Games in
+the simulator are independent (each has its own seed), so the chance that the
+better player leads after n games follows exactly from the per-game win rate;
+what a win rate alone cannot say is how often a single game is decided by the
+tiles rather than the players.
+
+**Options.**
+- **A. Simulate series of games for each pairing.** Rejected as the main
+  method: it only re-derives the binomial arithmetic at a much higher cost.
+  Kept as a single check.
+- **B. Compute series probabilities from win rates, and add a paired-deal
+  ("duplicate") count of which deals skill decides and which the deal
+  decides.** Chosen.
+
+**Decision.** Option B, with these choices, all on Claude's recommendation:
+- `pressman` is the primary rule set; `wikipedia` is run alongside for the
+  headline pairings.
+- Random stands for a beginner, greedy for a casual player, planner for a
+  careful one; planner against greedy is the headline pairing.
+- The rollout player is included for two players only.
+- An evening is assumed to be three games to 400 between two players, decided
+  by games won or by total points, both reported for 1 to 10 games. This is
+  an assumption, not the author's answer: he did not yet say how his table
+  plays, and may correct it.
+- Main runs from seed 1, headline figures confirmed at seed 100 000 000.
+
+**Consequences.** One new experiment (`--exp luck`) and two tools; no change
+to existing experiments or figures. Three-to-six-player runs settle C-015.
+
+**Reversal conditions.** The author describes his evening differently (games,
+target, players, or how the winner is decided); then the headline is
+recomputed for his format.
+

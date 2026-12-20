@@ -179,10 +179,14 @@ in D-025. `tools/stage5_tables.py` prints the R-12 tables and
 **Priority:** Should
 **Acceptance:**
 - For a pairing, the probability that the stronger player is ahead after
-  1, 2, 4, 8, … games, and the number of games needed for 90% and 95%
-- The same as the target score and the number of players vary
-**Status:** Not started (Phase 6)
-**Notes:** The target-score and draw-penalty effects on the ladder are in R-12. Referenced by: C-021.
+  1, 3, 5, 10, 20 and 50 games, and the number of games needed for 90% and 95%
+  (`tools/stage6_series.py`)
+- The same as the target score, the draw penalty and the number of players vary
+- `--exp luck`: for each deal played from every seat, whether skill, the deal
+  or neither decided it, with per-deal standard errors; win rates identical to
+  the ladder's for the same seed
+**Status:** Planned (Phase 6, D-027)
+**Notes:** The target-score and draw-penalty effects on the ladder are in R-12 and R-13. Referenced by: C-021, D-027.
 
 ### F-019 Round-robin of all players
 **Priority:** Should
