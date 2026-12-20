@@ -1,0 +1,6 @@
+# Compiled simulator
+build/
+
+# A stray default results file written when the simulator is run from the
+# repository root without --out. The project's results live in results/.
+/results.csv

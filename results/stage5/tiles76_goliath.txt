@@ -1,0 +1,85 @@
+Triominoes simulator | 2 players | seed 1 | weight 1.00
+Rules: goliath | 76 tiles | opening random player, any tile (+0, 0-0-0 +0 more) | draw -5 x 3, fail -10, empty pool -0 | bridge 40, two sides 0, hexagons 50/60/70 | out +25 | blocked: each loses own hand | target 400
+
+== Skill: 1 greedy vs 1 random, 10000 games ==
+  greedy   wins           68.23% +/- 0.47   (pure luck would be 50.00%)
+  greedy   points/round   144.66 +/- 0.49
+  random   points/round   122.07 +/- 0.36
+  next player has no play after a move by greedy   34.05%
+  next player has no play after a move by random   33.90%
+  rounds per game         3.18
+
+== Skill: 1 counter vs 1 greedy, 10000 games ==
+  counter  wins           57.48% +/- 0.49   (pure luck would be 50.00%)
+  counter  points/round   138.17 +/- 0.44
+  greedy   points/round   130.12 +/- 0.43
+  next player has no play after a move by counter  31.91%
+  next player has no play after a move by greedy   32.11%
+  rounds per game         3.21
+
+== Skill: 1 inferrer vs 1 greedy, 10000 games ==
+  inferrer wins           58.14% +/- 0.49   (pure luck would be 50.00%)
+  inferrer points/round   139.77 +/- 0.44
+  greedy   points/round   130.66 +/- 0.44
+  next player has no play after a move by inferrer 31.95%
+  next player has no play after a move by greedy   32.13%
+  rounds per game         3.18
+
+== Skill: 1 inferrer vs 1 counter, 10000 games ==
+  inferrer wins           52.22% +/- 0.50   (pure luck would be 50.00%)
+  inferrer points/round   128.92 +/- 0.39
+  counter  points/round   126.87 +/- 0.39
+  next player has no play after a move by inferrer 30.63%
+  next player has no play after a move by counter  30.53%
+  rounds per game         3.32
+
+== Skill: 1 planner vs 1 greedy, 10000 games ==
+  planner  wins           62.08% +/- 0.49   (pure luck would be 50.00%)
+  planner  points/round   137.34 +/- 0.42
+  greedy   points/round   124.27 +/- 0.42
+  next player has no play after a move by planner  31.05%
+  next player has no play after a move by greedy   30.67%
+  rounds per game         3.26
+
+== Skill: 1 planner vs 1 inferrer, 10000 games ==
+  planner  wins           53.69% +/- 0.50   (pure luck would be 50.00%)
+  planner  points/round   127.19 +/- 0.38
+  inferrer points/round   123.20 +/- 0.37
+  next player has no play after a move by planner  29.73%
+  next player has no play after a move by inferrer 29.30%
+  rounds per game         3.36
+
+== All-greedy table, 2 players, 15493 rounds ==
+  turns per round             31.896 +/- 0.114
+  tiles placed per round      31.171 +/- 0.110
+  hexagons per round           1.527 +/- 0.018
+  bridges per round            0.487 +/- 0.007
+  two-sided matches per round   0.024 +/- 0.001
+  tiles drawn per round       15.703 +/- 0.108
+  failed turns per round       0.725 +/- 0.009
+  opener points per round    144.345 +/- 0.704
+  other points per round     139.116 +/- 0.704
+  blocked rounds               1.64% +/- 0.10
+  opener has top score        53.31% +/- 0.40   (even odds would be 50.00%)
+
+== Triples (stuck = still in a hand at round end, of times held) ==
+  0-0-0   stuck  43.9%   avg points when played   1.19
+  1-1-1   stuck  39.0%   avg points when played   3.95
+  2-2-2   stuck  31.1%   avg points when played   6.92
+  3-3-3   stuck  25.8%   avg points when played   9.66
+  4-4-4   stuck  21.2%   avg points when played  12.46
+  5-5-5   stuck  18.3%   avg points when played  15.37
+== Five tiles most often stuck ==
+  0-0-0   stuck  43.9%   avg points when played   1.19
+  1-1-1   stuck  39.0%   avg points when played   3.95
+  2-2-2   stuck  31.1%   avg points when played   6.92
+  3-3-3   stuck  25.8%   avg points when played   9.66
+  4-4-4   stuck  21.2%   avg points when played  12.46
+== Five tiles least often stuck ==
+  3-5-4   stuck   2.5%   avg points when played  15.05
+  3-4-5   stuck   2.7%   avg points when played  15.28
+  4-4-5   stuck   3.0%   avg points when played  15.15
+  4-5-5   stuck   3.2%   avg points when played  16.18
+  2-4-5   stuck   3.2%   avg points when played  14.27
+
+Results appended to results/stage5/tiles76_goliath.csv

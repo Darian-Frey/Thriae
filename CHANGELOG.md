@@ -1,0 +1,116 @@
+# Changelog
+
+Format follows [Keep a Changelog](https://keepachangelog.com).
+
+Everything below was built in one session on 2026-12-18 and had no version
+control at the time. The entries under 0.1.0 are grouped by the phase of
+ROADMAP.md in which they were made, oldest first.
+
+## [Unreleased]
+
+Stage 5 (F-017) has been run and analysed; its proposed claims await the
+author. Stage 6 may start once they are settled (D-020).
+
+### Added
+- F-017 stage 5 run at 5 000 games per seating: 29 reports in
+  `results/stage5/` and 4 731 rows in `results/stage5_results.csv`
+- RESULTS.md R-12: tile set, opening, and rule sensitivity tables
+- `tools/stage5_tables.py`, which prints the R-12 tables from the per-run CSVs
+- C-018 to C-021, Proposed: the opener's advantage split, the 76-tile set, the
+  presets differing through two rules, and the draw penalty and target as
+  levers on skill
+- BUG-010 the report header shows an opening bonus that a random opener does
+  not get (open)
+
+### Changed
+- C-001, C-009, C-011 given the stage 5 evidence; an amendment to C-011's
+  statement is proposed, status unchanged
+- F-004 and F-017 statuses; back-references in F-003, F-018 and D-005
+- D-005, D-013 record the author's answers: his set is Tri-Ominos (Pressman);
+  the race variant opens as usual, so SPEC.md §3.7 and AV-012 no longer call
+  the opening an assumption. No preset changed
+- D-019 the project is named Thriae and its folder is `thriae`; the binary
+  stays `triominoes_sim`
+- D-023 the article is titled *Luck and Skill in Triominoes* (F-021)
+
+## [0.1.0] - 2026-12-18
+
+Handoff release: the simulator as it stood at the end of stage 4, with the
+project documents.
+
+### Added — Phase 0, prototype
+- F-001, F-002 board model with numbers on lattice points (D-001), 56 tiles as
+  clockwise triples (D-002), complete rounds and games to 400
+- F-005 one seed per round with separate deal and play streams (D-004)
+- F-006 random and greedy players
+- F-007 counter and inferrer players with an exact expected-reply model
+  (D-007) and the `--weight` setting (D-008)
+- F-011 skill and all-greedy experiments
+- F-012 triple-timing experiment (D-021)
+
+### Added — Phase 1, foundations
+- F-003 rule presets `wikipedia`, `pressman`, `goliath` and `--set` overrides
+  (D-005, D-016), including a bonus for two-sided matches
+- F-004 the 76-tile set
+- F-015 CSV results with configuration, seed and standard error (D-014)
+- F-016 extended self-test: scoring cases under two presets, every preset and
+  tile set for conservation
+- Named command-line options in place of positional arguments
+
+### Added — Phase 1a, race variant
+- F-014 `race` preset and its experiment (D-013): first to empty their hand
+  wins, draw one tile and pass, blocked game drawn
+- F-008 `flexible` player and the first `planner` (flexibility term, `--flex`)
+- `playDrawn` rule setting and the `fresh` count of kept draws, so the
+  inferrer stays sound under draw-and-pass (AV-006)
+
+### Added — Phase 2, flexibility
+- F-008 fragility setting `--decay` for the planner; defaults flex 5, decay
+  0.5 in the points game (D-009)
+- `--exp duel` with `--hero` and `--field`; configurable hero for `triples`
+- Planner added to the standard ladder
+
+### Added — Phase 3, thinking ahead
+- F-009 rollout player with `--samples`, `--width`, `--horizon` (D-010);
+  defaults 40, 6, 8
+- Look-ahead simulator and board journal; `settleRound` shared with the engine
+- `--exp rounds`: round-level head-to-head on two threads (D-011)
+- Self-test: simulator against engine, board restoration (AV-003)
+
+### Added — Phase 4, endgame
+- F-010 exact two-player endgame solver (D-012) with `--budget`
+- F-013 `--exp endgame`: points given up against perfect play, and the gain
+  from perfect endgame play
+- `Board::unplace`, the exact inverse of `place`
+- Self-test: solver against plain minimax and against its own promise (AV-005)
+
+### Added — handoff
+- F-017 `scripts/run_stage5.sh`: 29 rule variations for stage 5
+- F-022 `tools/check_xrefs.py`
+- Project documents: README, CLAUDE, FEATURES, CLAIMS, RESULTS (D-017),
+  ROADMAP, ARCHITECTURE, DECISIONS, SPEC, ATTACK_VECTORS, BUGS, IMPROVEMENTS,
+  BUILD
+- Repository layout `src/`, `scripts/`, `results/`, `archive/` (D-022)
+
+### Changed
+- D-006 supported build line is `-O2 -ffp-contract=off`; `-march=native`
+  dropped
+- "Points per round" restored to total points over total rounds, now with a
+  standard error (BUG-003)
+- Race draw rule changed to the author's (draw one tile and pass); the earlier
+  readings remain as overrides (BUG-005)
+- `scripts/run_stage5.sh` builds into `build/` and writes into
+  `results/stage5/` (D-022)
+
+### Fixed
+- BUG-001 self-test bridge scenario
+- BUG-002 results differing by 0.01 percentage points between builds (AV-004)
+- BUG-003 changed meaning of "points per round"
+- BUG-004 race rows in `results/results.csv` relabelled with their draw rule
+- BUG-005 race draw rule misread
+- BUG-007 stray duplicate assignment in `cornersOf`
+
+### Known issues
+- BUG-006 zero standard errors logged for three metrics
+- BUG-008 the default `wikipedia` preset does not match Wikipedia
+- BUG-009 the endgame study does not finish under the pressman preset

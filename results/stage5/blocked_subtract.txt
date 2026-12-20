@@ -1,0 +1,85 @@
+Triominoes simulator | 2 players | seed 1 | weight 1.00
+Rules: wikipedia + blocked=subtract | 56 tiles | opening highest triple (+10, 0-0-0 +30 more) | draw -5 x 3, fail -10, empty pool -10 | bridge 40, two sides 0, hexagons 50/100/150 | out +25 | blocked: each loses own hand | target 400
+
+== Skill: 1 greedy vs 1 random, 10000 games ==
+  greedy   wins           62.80% +/- 0.48   (pure luck would be 50.00%)
+  greedy   points/round   129.09 +/- 0.32
+  random   points/round   113.29 +/- 0.29
+  next player has no play after a move by greedy   37.57%
+  next player has no play after a move by random   37.43%
+  rounds per game         3.36
+
+== Skill: 1 counter vs 1 greedy, 10000 games ==
+  counter  wins           55.88% +/- 0.50   (pure luck would be 50.00%)
+  counter  points/round   123.39 +/- 0.31
+  greedy   points/round   116.10 +/- 0.30
+  next player has no play after a move by counter  37.75%
+  next player has no play after a move by greedy   37.53%
+  rounds per game         3.41
+
+== Skill: 1 inferrer vs 1 greedy, 10000 games ==
+  inferrer wins           57.59% +/- 0.49   (pure luck would be 50.00%)
+  inferrer points/round   125.67 +/- 0.32
+  greedy   points/round   116.31 +/- 0.31
+  next player has no play after a move by inferrer 38.06%
+  next player has no play after a move by greedy   37.71%
+  rounds per game         3.36
+
+== Skill: 1 inferrer vs 1 counter, 10000 games ==
+  inferrer wins           52.99% +/- 0.50   (pure luck would be 50.00%)
+  inferrer points/round   113.68 +/- 0.30
+  counter  points/round   110.19 +/- 0.30
+  next player has no play after a move by inferrer 37.98%
+  next player has no play after a move by counter  37.90%
+  rounds per game         3.60
+
+== Skill: 1 planner vs 1 greedy, 10000 games ==
+  planner  wins           61.14% +/- 0.49   (pure luck would be 50.00%)
+  planner  points/round   128.12 +/- 0.31
+  greedy   points/round   114.71 +/- 0.31
+  next player has no play after a move by planner  37.02%
+  next player has no play after a move by greedy   35.99%
+  rounds per game         3.34
+
+== Skill: 1 planner vs 1 inferrer, 10000 games ==
+  planner  wins           53.68% +/- 0.50   (pure luck would be 50.00%)
+  planner  points/round   116.57 +/- 0.30
+  inferrer points/round   112.48 +/- 0.30
+  next player has no play after a move by planner  37.35%
+  next player has no play after a move by inferrer 36.63%
+  rounds per game         3.52
+
+== All-greedy table, 2 players, 16294 rounds ==
+  turns per round             38.692 +/- 0.109
+  tiles placed per round      36.650 +/- 0.098
+  hexagons per round           0.933 +/- 0.009
+  bridges per round            0.716 +/- 0.007
+  two-sided matches per round   0.031 +/- 0.001
+  tiles drawn per round       22.580 +/- 0.103
+  failed turns per round       2.042 +/- 0.015
+  opener points per round    136.169 +/- 0.447
+  other points per round     116.587 +/- 0.452
+  blocked rounds              27.06% +/- 0.35
+  opener has top score        58.08% +/- 0.39   (even odds would be 50.00%)
+
+== Triples (stuck = still in a hand at round end, of times held) ==
+  0-0-0   stuck  35.9%   avg points when played   5.61
+  1-1-1   stuck  30.1%   avg points when played   5.75
+  2-2-2   stuck  22.6%   avg points when played   8.81
+  3-3-3   stuck  17.8%   avg points when played  12.31
+  4-4-4   stuck  15.5%   avg points when played  16.13
+  5-5-5   stuck  13.5%   avg points when played  20.71
+== Five tiles most often stuck ==
+  0-0-0   stuck  35.9%   avg points when played   5.61
+  1-1-1   stuck  30.1%   avg points when played   5.75
+  0-2-4   stuck  23.0%   avg points when played   7.94
+  2-2-2   stuck  22.6%   avg points when played   8.81
+  0-1-3   stuck  19.6%   avg points when played   6.06
+== Five tiles least often stuck ==
+  4-5-5   stuck   1.4%   avg points when played  16.93
+  4-4-5   stuck   1.5%   avg points when played  15.64
+  3-4-4   stuck   1.5%   avg points when played  13.67
+  3-3-4   stuck   1.7%   avg points when played  12.99
+  0-5-5   stuck   1.8%   avg points when played  13.06
+
+Results appended to results/stage5/blocked_subtract.csv

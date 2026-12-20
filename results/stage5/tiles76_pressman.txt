@@ -1,0 +1,85 @@
+Triominoes simulator | 2 players | seed 1 | weight 1.00
+Rules: pressman | 76 tiles | opening highest triple (+10, 0-0-0 +30 more) | draw -5 x unlimited, fail -10, empty pool -10 | bridge 40, two sides 40, hexagons 50/60/70 | out +25 | blocked: fewest tiles takes other hands less own | target 400
+
+== Skill: 1 greedy vs 1 random, 10000 games ==
+  greedy   wins           68.17% +/- 0.47   (pure luck would be 50.00%)
+  greedy   points/round   163.04 +/- 0.58
+  random   points/round   132.94 +/- 0.46
+  next player has no play after a move by greedy   28.76%
+  next player has no play after a move by random   28.55%
+  rounds per game         2.86
+
+== Skill: 1 counter vs 1 greedy, 10000 games ==
+  counter  wins           57.56% +/- 0.49   (pure luck would be 50.00%)
+  counter  points/round   159.60 +/- 0.57
+  greedy   points/round   147.23 +/- 0.51
+  next player has no play after a move by counter  28.32%
+  next player has no play after a move by greedy   28.05%
+  rounds per game         2.85
+
+== Skill: 1 inferrer vs 1 greedy, 10000 games ==
+  inferrer wins           58.56% +/- 0.49   (pure luck would be 50.00%)
+  inferrer points/round   160.80 +/- 0.58
+  greedy   points/round   147.43 +/- 0.51
+  next player has no play after a move by inferrer 28.35%
+  next player has no play after a move by greedy   27.92%
+  rounds per game         2.83
+
+== Skill: 1 inferrer vs 1 counter, 10000 games ==
+  inferrer wins           51.18% +/- 0.50   (pure luck would be 50.00%)
+  inferrer points/round   149.29 +/- 0.51
+  counter  points/round   147.43 +/- 0.51
+  next player has no play after a move by inferrer 28.08%
+  next player has no play after a move by counter  27.85%
+  rounds per game         2.91
+
+== Skill: 1 planner vs 1 greedy, 10000 games ==
+  planner  wins           60.32% +/- 0.49   (pure luck would be 50.00%)
+  planner  points/round   156.17 +/- 0.54
+  greedy   points/round   141.36 +/- 0.49
+  next player has no play after a move by planner  27.18%
+  next player has no play after a move by greedy   26.18%
+  rounds per game         2.90
+
+== Skill: 1 planner vs 1 inferrer, 10000 games ==
+  planner  wins           50.91% +/- 0.50   (pure luck would be 50.00%)
+  planner  points/round   143.77 +/- 0.48
+  inferrer points/round   144.13 +/- 0.50
+  next player has no play after a move by planner  26.79%
+  next player has no play after a move by inferrer 26.21%
+  rounds per game         2.96
+
+== All-greedy table, 2 players, 14074 rounds ==
+  turns per round             31.408 +/- 0.118
+  tiles placed per round      31.335 +/- 0.116
+  hexagons per round           1.697 +/- 0.020
+  bridges per round            0.513 +/- 0.007
+  two-sided matches per round   0.049 +/- 0.002
+  tiles drawn per round       17.553 +/- 0.117
+  failed turns per round       0.074 +/- 0.007
+  opener points per round    171.436 +/- 0.766
+  other points per round     144.851 +/- 0.835
+  blocked rounds               1.54% +/- 0.10
+  opener has top score        60.99% +/- 0.41   (even odds would be 50.00%)
+
+== Triples (stuck = still in a hand at round end, of times held) ==
+  0-0-0   stuck  44.8%   avg points when played  10.83
+  1-1-1   stuck  37.7%   avg points when played   7.08
+  2-2-2   stuck  29.9%   avg points when played  10.21
+  3-3-3   stuck  21.3%   avg points when played  13.46
+  4-4-4   stuck  15.5%   avg points when played  17.24
+  5-5-5   stuck  12.2%   avg points when played  21.19
+== Five tiles most often stuck ==
+  0-0-0   stuck  44.8%   avg points when played  10.83
+  1-1-1   stuck  37.7%   avg points when played   7.08
+  2-2-2   stuck  29.9%   avg points when played  10.21
+  0-0-1   stuck  23.6%   avg points when played   4.57
+  0-0-3   stuck  21.6%   avg points when played   6.58
+== Five tiles least often stuck ==
+  4-5-5   stuck   2.4%   avg points when played  15.96
+  3-5-5   stuck   2.7%   avg points when played  15.11
+  4-4-5   stuck   2.9%   avg points when played  14.85
+  3-4-5   stuck   3.0%   avg points when played  15.05
+  3-5-4   stuck   3.0%   avg points when played  15.08
+
+Results appended to results/stage5/tiles76_pressman.csv

@@ -1,0 +1,16 @@
+== Skill: 1 greedy vs 3 random, 6000 games ==
+  greedy  wins           33.60% +/- 0.61   (pure luck would be 25.00%)
+  next player left with no play after a greedy  move  20.64%
+  next player left with no play after a random  move  20.51%
+== Skill: 1 counter vs 3 greedy, 6000 games ==
+  counter wins           29.25% +/- 0.59   (pure luck would be 25.00%)
+  next player left with no play after a counter move  21.09%
+  next player left with no play after a greedy  move  20.92%
+== Skill: 1 inferrer vs 3 greedy, 6000 games ==
+  inferrer wins           30.02% +/- 0.59   (pure luck would be 25.00%)
+  next player left with no play after a inferrer move  21.38%
+  next player left with no play after a greedy  move  21.06%
+== Skill: 1 inferrer vs 3 counter, 6000 games ==
+  inferrer wins           25.53% +/- 0.56   (pure luck would be 25.00%)
+  next player left with no play after a inferrer move  23.10%
+  next player left with no play after a counter move  22.88%

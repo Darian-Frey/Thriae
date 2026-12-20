@@ -1,0 +1,12 @@
+Triominoes simulator | 2 players | seed 1 | weight 1.00
+Rules: wikipedia | 56 tiles | opening highest triple (+10, 0-0-0 +30 more) | draw -5 x 3, fail -10, empty pool -10 | bridge 40, two sides 0, hexagons 50/100/150 | out +25 | blocked: lowest hand collects differences | target 400
+
+== Skill: 1 flexible vs 1 random, 10000 games ==
+  flexible wins           52.49% +/- 0.50   (pure luck would be 50.00%)
+  flexible points/round   124.12 +/- 0.29
+  random   points/round   120.80 +/- 0.30
+  next player has no play after a move by flexible 37.17%
+  next player has no play after a move by random   36.85%
+  rounds per game         3.33
+
+Results appended to scan/fr.csv

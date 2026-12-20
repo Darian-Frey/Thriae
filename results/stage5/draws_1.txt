@@ -1,0 +1,85 @@
+Triominoes simulator | 2 players | seed 1 | weight 1.00
+Rules: wikipedia + draws=1 | 56 tiles | opening highest triple (+10, 0-0-0 +30 more) | draw -5 x 1, fail -10, empty pool -10 | bridge 40, two sides 0, hexagons 50/100/150 | out +25 | blocked: lowest hand collects differences | target 400
+
+== Skill: 1 greedy vs 1 random, 10000 games ==
+  greedy   wins           63.82% +/- 0.48   (pure luck would be 50.00%)
+  greedy   points/round    95.19 +/- 0.28
+  random   points/round    79.71 +/- 0.26
+  next player has no play after a move by greedy   42.95%
+  next player has no play after a move by random   42.84%
+  rounds per game         4.27
+
+== Skill: 1 counter vs 1 greedy, 10000 games ==
+  counter  wins           55.41% +/- 0.50   (pure luck would be 50.00%)
+  counter  points/round    87.99 +/- 0.27
+  greedy   points/round    82.44 +/- 0.27
+  next player has no play after a move by counter  43.55%
+  next player has no play after a move by greedy   43.12%
+  rounds per game         4.41
+
+== Skill: 1 inferrer vs 1 greedy, 10000 games ==
+  inferrer wins           58.81% +/- 0.49   (pure luck would be 50.00%)
+  inferrer points/round    91.72 +/- 0.28
+  greedy   points/round    81.50 +/- 0.28
+  next player has no play after a move by inferrer 44.25%
+  next player has no play after a move by greedy   43.43%
+  rounds per game         4.31
+
+== Skill: 1 inferrer vs 1 counter, 10000 games ==
+  inferrer wins           53.80% +/- 0.50   (pure luck would be 50.00%)
+  inferrer points/round    79.26 +/- 0.26
+  counter  points/round    75.30 +/- 0.26
+  next player has no play after a move by inferrer 44.49%
+  next player has no play after a move by counter  44.11%
+  rounds per game         4.78
+
+== Skill: 1 planner vs 1 greedy, 10000 games ==
+  planner  wins           62.66% +/- 0.48   (pure luck would be 50.00%)
+  planner  points/round    94.65 +/- 0.27
+  greedy   points/round    80.46 +/- 0.27
+  next player has no play after a move by planner  43.30%
+  next player has no play after a move by greedy   42.09%
+  rounds per game         4.28
+
+== Skill: 1 planner vs 1 inferrer, 10000 games ==
+  planner  wins           54.44% +/- 0.50   (pure luck would be 50.00%)
+  planner  points/round    82.59 +/- 0.27
+  inferrer points/round    77.72 +/- 0.27
+  next player has no play after a move by planner  43.98%
+  next player has no play after a move by inferrer 43.58%
+  rounds per game         4.62
+
+== All-greedy table, 2 players, 20379 rounds ==
+  turns per round             46.537 +/- 0.132
+  tiles placed per round      36.609 +/- 0.089
+  hexagons per round           0.922 +/- 0.008
+  bridges per round            0.724 +/- 0.007
+  two-sided matches per round   0.032 +/- 0.001
+  tiles drawn per round       22.249 +/- 0.095
+  failed turns per round       9.928 +/- 0.047
+  opener points per round    101.239 +/- 0.395
+  other points per round      85.397 +/- 0.398
+  blocked rounds              28.34% +/- 0.32
+  opener has top score        56.11% +/- 0.35   (even odds would be 50.00%)
+
+== Triples (stuck = still in a hand at round end, of times held) ==
+  0-0-0   stuck  33.2%   avg points when played   5.31
+  1-1-1   stuck  27.0%   avg points when played   5.47
+  2-2-2   stuck  22.7%   avg points when played   8.74
+  3-3-3   stuck  18.2%   avg points when played  12.33
+  4-4-4   stuck  14.2%   avg points when played  16.15
+  5-5-5   stuck  12.8%   avg points when played  20.73
+== Five tiles most often stuck ==
+  0-0-0   stuck  33.2%   avg points when played   5.31
+  1-1-1   stuck  27.0%   avg points when played   5.47
+  2-2-2   stuck  22.7%   avg points when played   8.74
+  0-2-4   stuck  21.7%   avg points when played   7.86
+  0-1-3   stuck  18.4%   avg points when played   5.98
+== Five tiles least often stuck ==
+  4-5-5   stuck   1.1%   avg points when played  16.93
+  4-4-5   stuck   1.2%   avg points when played  15.77
+  3-4-4   stuck   1.3%   avg points when played  13.71
+  3-3-4   stuck   1.5%   avg points when played  13.05
+  2-3-3   stuck   1.6%   avg points when played  11.04
+
+Results appended to results/stage5/draws_1.csv

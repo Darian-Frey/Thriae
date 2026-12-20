@@ -1,0 +1,12 @@
+Triominoes simulator | 2 players | seed 1 | weight 1.00
+Rules: wikipedia | 56 tiles | opening highest triple (+10, 0-0-0 +30 more) | draw -5 x 3, fail -10, empty pool -10 | bridge 40, two sides 0, hexagons 50/100/150 | out +25 | blocked: lowest hand collects differences | target 400
+
+== Skill: 1 planner vs 1 inferrer, 8000 games ==
+  planner  wins           53.17% +/- 0.56   (pure luck would be 50.00%)
+  planner  points/round   126.16 +/- 0.34
+  inferrer points/round   122.35 +/- 0.34
+  next player has no play after a move by planner  37.25%
+  next player has no play after a move by inferrer 36.38%
+  rounds per game         3.30
+
+Results appended to scan/f15_d0.75.csv

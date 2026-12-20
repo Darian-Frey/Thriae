@@ -1,0 +1,9 @@
+Triominoes simulator | 2 players | seed 1 | weight 1.00
+Rules: wikipedia | 56 tiles | opening highest triple (+10, 0-0-0 +30 more) | draw -5 x 3, fail -10, empty pool -10 | bridge 40, two sides 0, hexagons 50/100/150 | out +25 | blocked: lowest hand collects differences | target 400
+
+== Rounds: 1 rollout(samples=12;width=6;horizon=0) vs 1 inferrer, 6000 deals x 2 seatings ==
+  hero margin per round     +7.68 +/- 0.76
+  hero points per round    133.51      field  125.83
+  hero has the top score   54.05% +/- 0.45   (even odds would be 50.00%)
+
+Results appended to s3/vinf.csv

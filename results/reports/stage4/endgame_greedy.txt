@@ -1,0 +1,10 @@
+== Endgame: greedy vs greedy, 2 players, 40000 rounds ==
+  rounds with an endgame decision    23.48% +/- 0.21
+  tiles in hand when it starts        7.38 +/- 0.03
+  size of the perfect-play margin    28.77 +/- 0.27 points
+  decisions too large to solve        0.11%   (budget 300000 positions)
+  hero  greedy                       gives up  3.65 +/- 0.16 points per endgame; best move found  77.1% of the time
+  field greedy                       gives up  3.65 +/- 0.16 points per endgame; best move found  77.1% of the time
+  hero switching to perfect endgame play gains
+       +0.76 +/- 0.04 points per round overall
+       +3.25 +/- 0.14 points per round that reaches an endgame

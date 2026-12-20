@@ -1,0 +1,32 @@
+Triominoes simulator | 2 players | seed 1 | weight 1.00
+Rules: race + draws=0 | 56 tiles | opening highest triple | cannot play: draw until something fits | first to empty their hand wins, blocked game is a draw
+
+== Race: 1 hero vs 1 of the field, 10000 games per pairing ==
+  hero      field      hero wins        draws    hero win share of decided games
+  flexible  random      38.49% +/- 0.49   25.62%   51.75% +/- 0.58   (luck: 50.00%)
+  counter   random      40.80% +/- 0.49   36.45%   64.20% +/- 0.60   (luck: 50.00%)
+  counter   flexible    39.04% +/- 0.49   35.96%   60.96% +/- 0.61   (luck: 50.00%)
+  inferrer  random      40.76% +/- 0.49   37.33%   65.04% +/- 0.60   (luck: 50.00%)
+  inferrer  flexible    39.37% +/- 0.49   37.11%   62.60% +/- 0.61   (luck: 50.00%)
+  inferrer  counter     24.48% +/- 0.43   52.05%   51.05% +/- 0.72   (luck: 50.00%)
+  planner   random      46.11% +/- 0.50   28.40%   64.40% +/- 0.57   (luck: 50.00%)
+  planner   flexible    44.86% +/- 0.50   26.96%   61.42% +/- 0.57   (luck: 50.00%)
+  planner   counter     29.90% +/- 0.46   41.27%   50.91% +/- 0.65   (luck: 50.00%)
+  planner   inferrer    28.39% +/- 0.45   41.83%   48.81% +/- 0.66   (luck: 50.00%)
+
+== All-planner table, 2 players, 10000 games ==
+  drawn games                32.25% +/- 0.47
+  opener wins (of decided)   52.72% +/- 0.61   (even odds would be 50.00%)
+  turns per game              39.30 +/- 0.14
+  tiles placed per game       38.25 +/- 0.12
+  tiles drawn per game        24.95 +/- 0.13
+
+== Triples in the all-planner games (stuck = still in a hand at the end) ==
+  0-0-0   stuck  25.4%
+  1-1-1   stuck  26.0%
+  2-2-2   stuck  24.7%
+  3-3-3   stuck  23.2%
+  4-4-4   stuck  21.2%
+  5-5-5   stuck  19.8%
+
+Results appended to r0.csv

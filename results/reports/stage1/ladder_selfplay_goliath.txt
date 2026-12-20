@@ -1,0 +1,69 @@
+Triominoes simulator | 2 players | seed 1 | weight 1.00
+Rules: goliath | 56 tiles | opening random player, any tile (+0, 0-0-0 +0 more) | draw -5 x 3, fail -10, empty pool -0 | bridge 40, two sides 0, hexagons 50/60/70 | out +25 | blocked: each loses own hand | target 400
+
+== Skill: 1 greedy vs 1 random, 5000 games ==
+  greedy   wins           64.60% +/- 0.68   (pure luck would be 50.00%)
+  greedy   points/round   128.70 +/- 0.45
+  random   points/round   112.10 +/- 0.40
+  next player has no play after a move by greedy   38.88%
+  next player has no play after a move by random   38.91%
+  rounds per game         3.38
+
+== Skill: 1 counter vs 1 greedy, 5000 games ==
+  counter  wins           58.18% +/- 0.70   (pure luck would be 50.00%)
+  counter  points/round   123.06 +/- 0.43
+  greedy   points/round   113.83 +/- 0.42
+  next player has no play after a move by counter  38.33%
+  next player has no play after a move by greedy   38.52%
+  rounds per game         3.44
+
+== Skill: 1 inferrer vs 1 greedy, 5000 games ==
+  inferrer wins           59.95% +/- 0.69   (pure luck would be 50.00%)
+  inferrer points/round   126.45 +/- 0.44
+  greedy   points/round   114.16 +/- 0.44
+  next player has no play after a move by inferrer 38.56%
+  next player has no play after a move by greedy   38.80%
+  rounds per game         3.38
+
+== Skill: 1 inferrer vs 1 counter, 5000 games ==
+  inferrer wins           52.97% +/- 0.71   (pure luck would be 50.00%)
+  inferrer points/round   113.00 +/- 0.42
+  counter  points/round   109.83 +/- 0.42
+  next player has no play after a move by inferrer 38.60%
+  next player has no play after a move by counter  38.42%
+  rounds per game         3.63
+
+== All-greedy table, 2 players, 8212 rounds ==
+  turns per round             39.715 +/- 0.151
+  tiles placed per round      37.702 +/- 0.137
+  hexagons per round           0.981 +/- 0.012
+  bridges per round            0.755 +/- 0.011
+  two-sided matches per round   0.034 +/- 0.002
+  tiles drawn per round       23.730 +/- 0.143
+  failed turns per round       2.013 +/- 0.021
+  opener points per round    128.470 +/- 0.639
+  other points per round     124.276 +/- 0.644
+  blocked rounds              29.68% +/- 0.50
+  opener has top score        52.51% +/- 0.55   (even odds would be 50.00%)
+
+== Triples (stuck = still in a hand at round end, of times held) ==
+  0-0-0   stuck  37.4%   avg points when played   1.27
+  1-1-1   stuck  31.3%   avg points when played   4.32
+  2-2-2   stuck  25.7%   avg points when played   6.93
+  3-3-3   stuck  20.3%   avg points when played   9.62
+  4-4-4   stuck  18.1%   avg points when played  12.51
+  5-5-5   stuck  15.7%   avg points when played  15.46
+== Five tiles most often stuck ==
+  0-0-0   stuck  37.4%   avg points when played   1.27
+  1-1-1   stuck  31.3%   avg points when played   4.32
+  2-2-2   stuck  25.7%   avg points when played   6.93
+  0-2-4   stuck  22.3%   avg points when played   7.84
+  3-3-3   stuck  20.3%   avg points when played   9.62
+== Five tiles least often stuck ==
+  3-4-4   stuck   1.3%   avg points when played  13.88
+  4-4-5   stuck   1.3%   avg points when played  15.61
+  0-5-5   stuck   1.4%   avg points when played  13.18
+  4-5-5   stuck   1.5%   avg points when played  17.06
+  3-3-4   stuck   1.6%   avg points when played  13.51
+
+Results appended to results_g.csv

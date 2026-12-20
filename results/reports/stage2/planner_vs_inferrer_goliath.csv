@@ -1,0 +1,7 @@
+time_utc,rules,overrides,tiles,players,seed,weight,experiment,metric,value,stderr,n
+2026-12-18T10:23:08Z,goliath,"",56,2,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:hero_win_rate,0.532125,0.005579,8000
+2026-12-18T10:23:08Z,goliath,"",56,2,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:hero_points_per_round,114.904672,0.335452,8000
+2026-12-18T10:23:08Z,goliath,"",56,2,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:field_points_per_round,111.745135,0.333674,8000
+2026-12-18T10:23:08Z,goliath,"",56,2,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:no_play_after_hero_move,0.379453,0.000662,536630
+2026-12-18T10:23:08Z,goliath,"",56,2,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:no_play_after_field_move,0.376160,0.000662,535158
+2026-12-18T10:23:08Z,goliath,"",56,2,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:rounds_per_game,3.558750,0.000000,8000

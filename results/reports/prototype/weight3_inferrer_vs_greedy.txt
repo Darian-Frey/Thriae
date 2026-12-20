@@ -1,0 +1,7 @@
+  rounds per game         3.20
+
+== Skill: 1 inferrer vs 1 greedy, 6000 games ==
+  inferrer wins           59.52% +/- 0.63   (pure luck would be 50.00%)
+  inferrer points/round   136.41
+  greedy  points/round   125.20
+  next player left with no play after a inferrer move  38.08%

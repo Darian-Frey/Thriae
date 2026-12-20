@@ -1,0 +1,7 @@
+time_utc,rules,overrides,tiles,players,seed,weight,experiment,metric,value,stderr,n
+2026-12-18T10:23:39Z,wikipedia,"",56,4,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:hero_win_rate,0.277889,0.005783,6000
+2026-12-18T10:23:39Z,wikipedia,"",56,4,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:hero_points_per_round,76.325881,0.322159,6000
+2026-12-18T10:23:39Z,wikipedia,"",56,4,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:field_points_per_round,73.563674,0.135275,6000
+2026-12-18T10:23:39Z,wikipedia,"",56,4,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:no_play_after_hero_move,0.231107,0.000906,216640
+2026-12-18T10:23:39Z,wikipedia,"",56,4,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:no_play_after_field_move,0.230027,0.000523,648416
+2026-12-18T10:23:39Z,wikipedia,"",56,4,1,1.00,skill,planner(flex=5;decay=0.5)_vs_inferrer:rounds_per_game,4.308833,0.000000,6000

@@ -1,0 +1,51 @@
+Triple timing: inferrer (weight 1.0) vs greedy, 2 players, 500000 rounds
+Figures are the change in round margin, in points, against normal play.
+
+== 0-0-0: choice arose in 14.7% of rounds (73515) ==
+  ended stuck with it: normal 34.9%, holding back 40.7%
+  all                        play at once  +5.91 +/- 0.33   hold back  -2.61 +/- 0.13   (n=73515)
+  holding a matching double  play at once  +7.13 +/- 0.40   hold back  -3.32 +/- 0.16   (n=52873)
+  no matching double         play at once  +2.78 +/- 0.59   hold back  -0.79 +/- 0.17   (n=20642)
+  pool at least half full    play at once  +7.18 +/- 0.41   hold back  -2.48 +/- 0.16   (n=55097)
+  pool under half full       play at once  +2.11 +/- 0.50   hold back  -3.01 +/- 0.20   (n=18418)
+
+== 1-1-1: choice arose in 13.8% of rounds (68901) ==
+  ended stuck with it: normal 26.4%, holding back 37.5%
+  all                        play at once  +5.15 +/- 0.32   hold back  -4.70 +/- 0.20   (n=68901)
+  holding a matching double  play at once  +6.78 +/- 0.40   hold back  -6.00 +/- 0.25   (n=46790)
+  no matching double         play at once  +1.70 +/- 0.52   hold back  -1.95 +/- 0.31   (n=22111)
+  pool at least half full    play at once  +5.78 +/- 0.39   hold back  -4.79 +/- 0.25   (n=52307)
+  pool under half full       play at once  +3.14 +/- 0.48   hold back  -4.42 +/- 0.28   (n=16594)
+
+== 2-2-2: choice arose in 13.1% of rounds (65679) ==
+  ended stuck with it: normal 16.9%, holding back 36.3%
+  all                        play at once  +3.33 +/- 0.29   hold back  -8.26 +/- 0.27   (n=65679)
+  holding a matching double  play at once  +4.82 +/- 0.38   hold back -10.56 +/- 0.34   (n=42608)
+  no matching double         play at once  +0.57 +/- 0.42   hold back  -4.02 +/- 0.44   (n=23071)
+  pool at least half full    play at once  +3.41 +/- 0.35   hold back  -8.72 +/- 0.34   (n=49724)
+  pool under half full       play at once  +3.05 +/- 0.43   hold back  -6.85 +/- 0.38   (n=15955)
+
+== 3-3-3: choice arose in 11.7% of rounds (58679) ==
+  ended stuck with it: normal 8.6%, holding back 37.6%
+  all                        play at once  +1.62 +/- 0.23   hold back -12.77 +/- 0.34   (n=58679)
+  holding a matching double  play at once  +2.43 +/- 0.32   hold back -16.51 +/- 0.44   (n=36826)
+  no matching double         play at once  +0.27 +/- 0.30   hold back  -6.46 +/- 0.53   (n=21853)
+  pool at least half full    play at once  +1.95 +/- 0.29   hold back -13.17 +/- 0.43   (n=43113)
+  pool under half full       play at once  +0.72 +/- 0.34   hold back -11.64 +/- 0.47   (n=15566)
+
+== 4-4-4: choice arose in 9.5% of rounds (47325) ==
+  ended stuck with it: normal 4.3%, holding back 38.7%
+  all                        play at once  +0.81 +/- 0.18   hold back -15.23 +/- 0.40   (n=47325)
+  holding a matching double  play at once  +1.35 +/- 0.26   hold back -20.25 +/- 0.53   (n=28945)
+  no matching double         play at once  -0.03 +/- 0.21   hold back  -7.32 +/- 0.60   (n=18380)
+  pool at least half full    play at once  +0.98 +/- 0.23   hold back -15.67 +/- 0.54   (n=32086)
+  pool under half full       play at once  +0.47 +/- 0.26   hold back -14.30 +/- 0.52   (n=15239)
+
+== 5-5-5: choice arose in 5.7% of rounds (28435) ==
+  ended stuck with it: normal 3.1%, holding back 38.8%
+  all                        play at once  +0.45 +/- 0.18   hold back -15.68 +/- 0.50   (n=28435)
+  holding a matching double  play at once  +0.87 +/- 0.28   hold back -22.47 +/- 0.70   (n=16501)
+  no matching double         play at once  -0.12 +/- 0.19   hold back  -6.29 +/- 0.67   (n=11934)
+  pool at least half full    play at once  +0.66 +/- 0.27   hold back -15.57 +/- 0.76   (n=15790)
+  pool under half full       play at once  +0.19 +/- 0.23   hold back -15.81 +/- 0.58   (n=12645)
+

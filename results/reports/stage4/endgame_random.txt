@@ -1,0 +1,10 @@
+== Endgame: random vs random, 2 players, 40000 rounds ==
+  rounds with an endgame decision    22.77% +/- 0.21
+  tiles in hand when it starts        7.23 +/- 0.03
+  size of the perfect-play margin    29.77 +/- 0.28 points
+  decisions too large to solve        0.24%   (budget 300000 positions)
+  hero  random                       gives up  6.11 +/- 0.22 points per endgame; best move found  67.8% of the time
+  field random                       gives up  6.11 +/- 0.22 points per endgame; best move found  67.8% of the time
+  hero switching to perfect endgame play gains
+       +1.23 +/- 0.05 points per round overall
+       +5.39 +/- 0.22 points per round that reaches an endgame

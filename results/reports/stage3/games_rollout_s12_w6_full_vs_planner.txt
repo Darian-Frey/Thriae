@@ -1,0 +1,12 @@
+Triominoes simulator | 2 players | seed 1 | weight 1.00
+Rules: wikipedia | 56 tiles | opening highest triple (+10, 0-0-0 +30 more) | draw -5 x 3, fail -10, empty pool -10 | bridge 40, two sides 0, hexagons 50/100/150 | out +25 | blocked: lowest hand collects differences | target 400
+
+== Skill: 1 rollout vs 1 planner, 5000 games ==
+  rollout  wins           51.65% +/- 0.71   (pure luck would be 50.00%)
+  rollout  points/round   128.80 +/- 0.47
+  planner  points/round   127.42 +/- 0.45
+  next player has no play after a move by rollout  36.07%
+  next player has no play after a move by planner  35.42%
+  rounds per game         3.23
+
+Results appended to s3/game.csv

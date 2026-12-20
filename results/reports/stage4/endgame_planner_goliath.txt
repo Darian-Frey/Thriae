@@ -1,0 +1,10 @@
+== Endgame: planner(flex=5;decay=0.5) vs planner(flex=5;decay=0.5), 2 players, 40000 rounds ==
+  rounds with an endgame decision    21.57% +/- 0.21
+  tiles in hand when it starts        7.81 +/- 0.04
+  size of the perfect-play margin    26.28 +/- 0.25 points
+  decisions too large to solve        0.06%   (budget 300000 positions)
+  hero  planner(flex=5;decay=0.5)    gives up  2.30 +/- 0.13 points per endgame; best move found  85.7% of the time
+  field planner(flex=5;decay=0.5)    gives up  2.30 +/- 0.13 points per endgame; best move found  85.7% of the time
+  hero switching to perfect endgame play gains
+       +0.43 +/- 0.03 points per round overall
+       +2.00 +/- 0.12 points per round that reaches an endgame
