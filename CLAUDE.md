@@ -148,6 +148,10 @@ Use exactly that compiler line. No `-march=native`, `-O3` or `-ffast-math`
   110 columns, comments that say why, no dependencies.
 - **Commits:** reference the IDs touched; explain the reason, not just the
   change.
+- **Review before committing.** Never commit or push until the author has
+  reviewed the change. Show what changed and wait for his approval before
+  committing, and again before pushing; an earlier approval does not carry
+  over to a new change. The repository is public, so a push publishes at once.
 
 ## Pitfalls
 
