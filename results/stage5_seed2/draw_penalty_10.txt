@@ -1,0 +1,85 @@
+Triominoes simulator | 2 players | seed 2 | weight 1.00
+Rules: wikipedia + drawPenalty=10 | 56 tiles | opening highest triple (+10, 0-0-0 +30 more) | draw -10 x 3, fail -10, empty pool -10 | bridge 40, two sides 0, hexagons 50/100/150 | out +25 | blocked: lowest hand collects differences | target 400
+
+== Skill: 1 greedy vs 1 random, 10000 games ==
+  greedy   wins           65.12% +/- 0.48   (pure luck would be 50.00%)
+  greedy   points/round    79.73 +/- 0.25
+  random   points/round    63.66 +/- 0.24
+  next player has no play after a move by greedy   37.52%
+  next player has no play after a move by random   37.43%
+  rounds per game         5.00
+
+== Skill: 1 counter vs 1 greedy, 10000 games ==
+  counter  wins           58.93% +/- 0.49   (pure luck would be 50.00%)
+  counter  points/round    74.09 +/- 0.25
+  greedy   points/round    65.02 +/- 0.24
+  next player has no play after a move by counter  37.94%
+  next player has no play after a move by greedy   37.62%
+  rounds per game         5.16
+
+== Skill: 1 inferrer vs 1 greedy, 10000 games ==
+  inferrer wins           62.97% +/- 0.48   (pure luck would be 50.00%)
+  inferrer points/round    77.13 +/- 0.25
+  greedy   points/round    63.75 +/- 0.25
+  next player has no play after a move by inferrer 38.48%
+  next player has no play after a move by greedy   37.88%
+  rounds per game         5.08
+
+== Skill: 1 inferrer vs 1 counter, 10000 games ==
+  inferrer wins           55.71% +/- 0.50   (pure luck would be 50.00%)
+  inferrer points/round    63.35 +/- 0.24
+  counter  points/round    58.40 +/- 0.24
+  next player has no play after a move by inferrer 38.66%
+  next player has no play after a move by counter  38.34%
+  rounds per game         5.80
+
+== Skill: 1 planner vs 1 greedy, 10000 games ==
+  planner  wins           68.63% +/- 0.46   (pure luck would be 50.00%)
+  planner  points/round    82.08 +/- 0.25
+  greedy   points/round    62.90 +/- 0.25
+  next player has no play after a move by planner  37.57%
+  next player has no play after a move by greedy   36.36%
+  rounds per game         4.94
+
+== Skill: 1 planner vs 1 inferrer, 10000 games ==
+  planner  wins           55.08% +/- 0.50   (pure luck would be 50.00%)
+  planner  points/round    66.21 +/- 0.25
+  inferrer points/round    61.73 +/- 0.25
+  next player has no play after a move by planner  38.17%
+  next player has no play after a move by inferrer 37.69%
+  rounds per game         5.53
+
+== All-greedy table, 2 players, 23689 rounds ==
+  turns per round             38.764 +/- 0.090
+  tiles placed per round      36.720 +/- 0.081
+  hexagons per round           0.938 +/- 0.007
+  bridges per round            0.717 +/- 0.006
+  two-sided matches per round   0.032 +/- 0.001
+  tiles drawn per round       22.643 +/- 0.085
+  failed turns per round       2.044 +/- 0.013
+  opener points per round     86.266 +/- 0.355
+  other points per round      68.667 +/- 0.352
+  blocked rounds              27.25% +/- 0.29
+  opener has top score        56.53% +/- 0.32   (even odds would be 50.00%)
+
+== Triples (stuck = still in a hand at round end, of times held) ==
+  0-0-0   stuck  35.8%   avg points when played   5.59
+  1-1-1   stuck  29.7%   avg points when played   5.63
+  2-2-2   stuck  22.7%   avg points when played   8.77
+  3-3-3   stuck  17.9%   avg points when played  12.29
+  4-4-4   stuck  15.6%   avg points when played  16.15
+  5-5-5   stuck  13.2%   avg points when played  20.64
+== Five tiles most often stuck ==
+  0-0-0   stuck  35.8%   avg points when played   5.59
+  1-1-1   stuck  29.7%   avg points when played   5.63
+  2-2-2   stuck  22.7%   avg points when played   8.77
+  0-2-4   stuck  22.6%   avg points when played   7.89
+  0-1-3   stuck  19.7%   avg points when played   6.05
+== Five tiles least often stuck ==
+  4-5-5   stuck   1.3%   avg points when played  16.96
+  4-4-5   stuck   1.4%   avg points when played  15.67
+  3-4-4   stuck   1.5%   avg points when played  13.71
+  3-3-4   stuck   1.7%   avg points when played  13.09
+  2-3-3   stuck   1.8%   avg points when played  11.10
+
+Results appended to results/stage5_seed2/draw_penalty_10.csv

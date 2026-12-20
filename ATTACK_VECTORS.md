@@ -167,7 +167,8 @@ its figure is quoted. Done for the planner (three robustness runs); not done
 for the rollout defaults or the defence weight.
 **Related decisions.** D-009.
 **Related claims.** C-001, C-004, C-006.
-**Related entries.** IMP-005.
+**Related entries.** IMP-005, BUG-011 (a nearby seed is not a fresh run: seeds
+must be more than the number of games apart).
 **History.** Flagged when the 15-cell planner scan was run.
 
 ### AV-009 A figure cannot be traced, or is traced to the wrong run

@@ -1,0 +1,85 @@
+Triominoes simulator | 2 players | seed 100000000 | weight 1.00
+Rules: wikipedia + blocked=subtract | 56 tiles | opening highest triple (+10, 0-0-0 +30 more) | draw -5 x 3, fail -10, empty pool -10 | bridge 40, two sides 0, hexagons 50/100/150 | out +25 | blocked: each loses own hand | target 400
+
+== Skill: 1 greedy vs 1 random, 10000 games ==
+  greedy   wins           63.98% +/- 0.48   (pure luck would be 50.00%)
+  greedy   points/round   129.62 +/- 0.32
+  random   points/round   113.01 +/- 0.29
+  next player has no play after a move by greedy   37.55%
+  next player has no play after a move by random   37.54%
+  rounds per game         3.35
+
+== Skill: 1 counter vs 1 greedy, 10000 games ==
+  counter  wins           55.79% +/- 0.50   (pure luck would be 50.00%)
+  counter  points/round   122.83 +/- 0.31
+  greedy   points/round   116.44 +/- 0.30
+  next player has no play after a move by counter  37.71%
+  next player has no play after a move by greedy   37.48%
+  rounds per game         3.40
+
+== Skill: 1 inferrer vs 1 greedy, 10000 games ==
+  inferrer wins           57.83% +/- 0.49   (pure luck would be 50.00%)
+  inferrer points/round   125.22 +/- 0.32
+  greedy   points/round   116.49 +/- 0.31
+  next player has no play after a move by inferrer 38.14%
+  next player has no play after a move by greedy   37.77%
+  rounds per game         3.37
+
+== Skill: 1 inferrer vs 1 counter, 10000 games ==
+  inferrer wins           52.03% +/- 0.50   (pure luck would be 50.00%)
+  inferrer points/round   113.10 +/- 0.30
+  counter  points/round   110.54 +/- 0.30
+  next player has no play after a move by inferrer 38.09%
+  next player has no play after a move by counter  37.93%
+  rounds per game         3.61
+
+== Skill: 1 planner vs 1 greedy, 10000 games ==
+  planner  wins           61.76% +/- 0.49   (pure luck would be 50.00%)
+  planner  points/round   128.39 +/- 0.32
+  greedy   points/round   114.55 +/- 0.31
+  next player has no play after a move by planner  37.03%
+  next player has no play after a move by greedy   35.89%
+  rounds per game         3.35
+
+== Skill: 1 planner vs 1 inferrer, 10000 games ==
+  planner  wins           53.42% +/- 0.50   (pure luck would be 50.00%)
+  planner  points/round   116.31 +/- 0.30
+  inferrer points/round   112.32 +/- 0.30
+  next player has no play after a move by planner  37.28%
+  next player has no play after a move by inferrer 36.65%
+  rounds per game         3.54
+
+== All-greedy table, 2 players, 16271 rounds ==
+  turns per round             38.934 +/- 0.108
+  tiles placed per round      36.878 +/- 0.098
+  hexagons per round           0.932 +/- 0.009
+  bridges per round            0.731 +/- 0.007
+  two-sided matches per round   0.032 +/- 0.001
+  tiles drawn per round       22.803 +/- 0.102
+  failed turns per round       2.056 +/- 0.015
+  opener points per round    136.932 +/- 0.445
+  other points per round     116.840 +/- 0.458
+  blocked rounds              27.59% +/- 0.35
+  opener has top score        58.32% +/- 0.39   (even odds would be 50.00%)
+
+== Triples (stuck = still in a hand at round end, of times held) ==
+  0-0-0   stuck  36.2%   avg points when played   5.59
+  1-1-1   stuck  29.4%   avg points when played   5.78
+  2-2-2   stuck  23.1%   avg points when played   8.86
+  3-3-3   stuck  18.3%   avg points when played  12.16
+  4-4-4   stuck  15.9%   avg points when played  16.26
+  5-5-5   stuck  13.1%   avg points when played  20.60
+== Five tiles most often stuck ==
+  0-0-0   stuck  36.2%   avg points when played   5.59
+  1-1-1   stuck  29.4%   avg points when played   5.78
+  2-2-2   stuck  23.1%   avg points when played   8.86
+  0-2-4   stuck  22.2%   avg points when played   7.82
+  0-1-3   stuck  19.7%   avg points when played   6.06
+== Five tiles least often stuck ==
+  4-5-5   stuck   1.3%   avg points when played  16.93
+  4-4-5   stuck   1.4%   avg points when played  15.67
+  3-3-4   stuck   1.5%   avg points when played  13.00
+  3-4-4   stuck   1.5%   avg points when played  13.67
+  2-3-3   stuck   1.7%   avg points when played  10.88
+
+Results appended to results/stage5_seed100000000/blocked_subtract.csv

@@ -1,14 +1,20 @@
 #!/bin/sh
 # Stage 5 of the Triominoes study: game-design tests (ROADMAP Phase 5, F-017).
 #
-#   scripts/run_stage5.sh [games] [jobs]
+#   scripts/run_stage5.sh [games] [jobs] [seed]
 #
 #   games  games per seating in every run (default 5000)
 #   jobs   runs to execute at once (default: number of CPU cores)
+#   seed   random seed for every run (default 1, the logged stage 5 run)
 #
 # Run from anywhere; paths are relative to the repository root. Every run writes
 # a text report and a CSV into results/stage5/, and at the end the CSVs are
 # merged into results/stage5_results.csv (same format as results/results.csv).
+# With a seed other than 1 the folder is results/stage5_seed<seed>/ and the merged
+# file results/stage5_seed<seed>_results.csv, so a fresh-seed confirmation
+# (AV-007) never overwrites the seed 1 results. Game g is played from seed + g,
+# so a fresh run needs a seed far from 1, such as 100000000; seed 2 shares all
+# but one deal with seed 1 (BUG-011).
 # Each run is single-threaded, so `jobs` cores are used.
 #
 # Each run is the full ladder (six head-to-heads) plus the all-greedy table,
@@ -21,9 +27,11 @@ set -e
 cd "$(dirname "$0")/.."
 GAMES=${1:-5000}
 JOBS=${2:-$(nproc)}
-OUT=results/stage5
+SEED=${3:-1}
+if [ "$SEED" = 1 ]; then OUT=results/stage5; MERGED=results/stage5_results.csv
+else OUT=results/stage5_seed$SEED; MERGED=results/stage5_seed${SEED}_results.csv; fi
 BIN=build/triominoes_sim
-export GAMES OUT BIN
+export GAMES OUT BIN SEED
 
 mkdir -p build "$OUT"
 g++ -O2 -ffp-contract=off -std=c++17 -pthread -o "$BIN" src/triominoes_sim.cpp
@@ -31,7 +39,7 @@ g++ -O2 -ffp-contract=off -std=c++17 -pthread -o "$BIN" src/triominoes_sim.cpp
 
 # One run per line: a name, then the options for that run.
 xargs -P "$JOBS" -L 1 sh -c \
-  'echo "start $0"; "$BIN" --exp all --games "$GAMES" --out "$OUT/$0.csv" --rules wikipedia "$@" > "$OUT/$0.txt" && echo "done  $0"' <<'RUNS'
+  'echo "start $0"; "$BIN" --exp all --games "$GAMES" --out "$OUT/$0.csv" --seed "$SEED" --rules wikipedia "$@" > "$OUT/$0.txt" && echo "done  $0"' <<'RUNS'
 tiles56_wikipedia   --rules wikipedia --tiles 56
 tiles76_wikipedia   --rules wikipedia --tiles 76
 tiles56_goliath     --rules goliath --tiles 56
@@ -65,9 +73,9 @@ RUNS
 
 # Merge every CSV into one, keeping a single header line.
 first=1
-: > results/stage5_results.csv
+: > "$MERGED"
 for f in "$OUT"/*.csv; do
-  if [ "$first" = 1 ]; then cat "$f" >> results/stage5_results.csv; first=0
-  else tail -n +2 "$f" >> results/stage5_results.csv; fi
+  if [ "$first" = 1 ]; then cat "$f" >> "$MERGED"; first=0
+  else tail -n +2 "$f" >> "$MERGED"; fi
 done
-echo "All runs finished. Results are in results/stage5_results.csv ($(wc -l < results/stage5_results.csv) lines)."
+echo "All runs finished. Results are in $MERGED ($(wc -l < "$MERGED") lines)."

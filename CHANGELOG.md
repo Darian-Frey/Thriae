@@ -23,8 +23,25 @@ author. Stage 6 may start once they are settled (D-020).
   not get (open)
 - `LICENSE`: MIT, for the whole repository (D-018)
 - IMP-013 check the planner and rollout settings under the pressman rules
+- Stage 5 rerun under seed 100 000 000 (AV-007): 29 reports in
+  `results/stage5_seed100000000/` and 4 731 rows in
+  `results/stage5_seed100000000_results.csv`; RESULTS.md R-13 compares it with
+  seed 1. No falsification condition fires
+- `tools/stage5_seed_check.py`, which prints R-13 and checks the stage 5
+  claims' falsification conditions on a fresh seed
+- BUG-011 nearby seeds share almost every deal (open). Found because a rerun
+  under seed 2 matched seed 1 to within 0.03 standard errors; that run is kept
+  in `results/stage5_seed2/` as the evidence
 
 ### Changed
+- `scripts/run_stage5.sh` takes a seed as an optional third argument (default 1,
+  which keeps the old paths); any other seed writes to its own folder and
+  merged CSV, so a rerun never overwrites the seed 1 results
+- C-001, C-009, C-011, C-018 to C-021 given the fresh-seed evidence (R-13);
+  amendments proposed to C-019, C-020 and C-021, and C-011's proposed range
+  corrected to "1 to 4 points". No status changed
+- CLAUDE.md and AV-007: the advice to rerun with "`--seed` other than 1" was
+  wrong (BUG-011)
 - C-001, C-009, C-011 given the stage 5 evidence; an amendment to C-011's
   statement is proposed, status unchanged
 - F-004 and F-017 statuses; back-references in F-003, F-018 and D-005

@@ -83,9 +83,10 @@ Phases are append-only. Results for completed phases are in RESULTS.md.
 - [x] Opening: split the opener's advantage into bonus, choice of opener and moving first (`open_no_bonus`, `open_random`, `open_big_bonus`)
 - [x] Rule sensitivity: a table of each variation's effect on the ladder and the table statistics, flagging any that reverses a pairing
 - [x] Write the analysis into RESULTS.md R-12 and add or revise claims (C-009, C-011; new C-018 to C-021, Proposed)
-- [ ] The author adjudicates C-018 to C-021 and the proposed amendment to C-011
+- [x] Rerun under a fresh seed (100 000 000; RESULTS.md R-13): no falsification condition fires
+- [ ] The author adjudicates C-018 to C-021 and the proposed amendments to C-011, C-019, C-020 and C-021
 **Acceptance:** R-12 written with sources; every changed or new claim has a falsification condition; any reversal of a ladder pairing recorded as a DECISIONS entry (D-020's reversal condition). Met: no pairing reversed, so no DECISIONS entry was needed.
-**Notes:** Run on the author's 16-core machine with g++ 13.3; the default run reproduced the stage 1 ladder exactly. The new claims rest on seed 1 only; a fresh-seed rerun of the runs they cite would make them eligible for Supported.
+**Notes:** Run on the author's 16-core machine with g++ 13.3; the default run reproduced the stage 1 ladder exactly. The new claims were rerun under seed 100 000 000 (R-13), which makes them eligible for Supported; a first rerun under seed 2 shared almost every deal with seed 1 and is not evidence (BUG-011).
 
 ## Phase 6 — Luck against skill
 **Goal:** Say how much of an evening's result is luck.

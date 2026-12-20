@@ -1,0 +1,85 @@
+Triominoes simulator | 2 players | seed 100000000 | weight 1.00
+Rules: wikipedia | 76 tiles | opening highest triple (+10, 0-0-0 +30 more) | draw -5 x 3, fail -10, empty pool -10 | bridge 40, two sides 0, hexagons 50/100/150 | out +25 | blocked: lowest hand collects differences | target 400
+
+== Skill: 1 greedy vs 1 random, 10000 games ==
+  greedy   wins           66.95% +/- 0.47   (pure luck would be 50.00%)
+  greedy   points/round   145.85 +/- 0.49
+  random   points/round   124.21 +/- 0.36
+  next player has no play after a move by greedy   30.04%
+  next player has no play after a move by random   29.87%
+  rounds per game         3.14
+
+== Skill: 1 counter vs 1 greedy, 10000 games ==
+  counter  wins           54.23% +/- 0.50   (pure luck would be 50.00%)
+  counter  points/round   140.87 +/- 0.46
+  greedy   points/round   135.65 +/- 0.44
+  next player has no play after a move by counter  29.53%
+  next player has no play after a move by greedy   29.51%
+  rounds per game         3.12
+
+== Skill: 1 inferrer vs 1 greedy, 10000 games ==
+  inferrer wins           55.11% +/- 0.50   (pure luck would be 50.00%)
+  inferrer points/round   142.10 +/- 0.47
+  greedy   points/round   135.72 +/- 0.45
+  next player has no play after a move by inferrer 29.60%
+  next player has no play after a move by greedy   29.53%
+  rounds per game         3.11
+
+== Skill: 1 inferrer vs 1 counter, 10000 games ==
+  inferrer wins           51.84% +/- 0.50   (pure luck would be 50.00%)
+  inferrer points/round   134.08 +/- 0.41
+  counter  points/round   132.01 +/- 0.41
+  next player has no play after a move by inferrer 29.28%
+  next player has no play after a move by counter  29.21%
+  rounds per game         3.20
+
+== Skill: 1 planner vs 1 greedy, 10000 games ==
+  planner  wins           59.17% +/- 0.49   (pure luck would be 50.00%)
+  planner  points/round   140.13 +/- 0.44
+  greedy   points/round   129.41 +/- 0.42
+  next player has no play after a move by planner  28.35%
+  next player has no play after a move by greedy   27.59%
+  rounds per game         3.17
+
+== Skill: 1 planner vs 1 inferrer, 10000 games ==
+  planner  wins           53.55% +/- 0.50   (pure luck would be 50.00%)
+  planner  points/round   130.71 +/- 0.38
+  inferrer points/round   127.06 +/- 0.38
+  next player has no play after a move by planner  27.94%
+  next player has no play after a move by inferrer 27.20%
+  rounds per game         3.27
+
+== All-greedy table, 2 players, 15146 rounds ==
+  turns per round             32.139 +/- 0.113
+  tiles placed per round      30.969 +/- 0.106
+  hexagons per round           1.479 +/- 0.018
+  bridges per round            0.477 +/- 0.007
+  two-sided matches per round   0.023 +/- 0.001
+  tiles drawn per round       15.463 +/- 0.104
+  failed turns per round       1.170 +/- 0.013
+  opener points per round    155.462 +/- 0.710
+  other points per round     134.069 +/- 0.726
+  blocked rounds               1.47% +/- 0.10
+  opener has top score        60.27% +/- 0.40   (even odds would be 50.00%)
+
+== Triples (stuck = still in a hand at round end, of times held) ==
+  0-0-0   stuck  39.8%   avg points when played  11.10
+  1-1-1   stuck  32.0%   avg points when played   6.86
+  2-2-2   stuck  24.7%   avg points when played  10.08
+  3-3-3   stuck  19.0%   avg points when played  13.54
+  4-4-4   stuck  15.6%   avg points when played  17.34
+  5-5-5   stuck  13.0%   avg points when played  21.75
+== Five tiles most often stuck ==
+  0-0-0   stuck  39.8%   avg points when played  11.10
+  1-1-1   stuck  32.0%   avg points when played   6.86
+  2-2-2   stuck  24.7%   avg points when played  10.08
+  3-3-3   stuck  19.0%   avg points when played  13.54
+  4-4-4   stuck  15.6%   avg points when played  17.34
+== Five tiles least often stuck ==
+  3-5-5   stuck   2.9%   avg points when played  15.31
+  4-4-5   stuck   3.0%   avg points when played  15.17
+  2-5-5   stuck   3.1%   avg points when played  14.40
+  4-5-5   stuck   3.1%   avg points when played  16.22
+  3-5-4   stuck   3.2%   avg points when played  14.99
+
+Results appended to results/stage5_seed100000000/tiles76_wikipedia.csv

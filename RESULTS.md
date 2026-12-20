@@ -435,7 +435,9 @@ conservative. **R** would mark a pairing that changed sides; there is none.
 | tiles76_wikipedia | +4.34 **\*** | -0.96 | -1.08 | -1.01 | -0.61 | -0.01 | +0.533 | -0.249 | -25.78 | +1.78 | +10.534 | +9.372 | -7.241 | -0.830 | -6.670 |
 | two_side_40 | +0.28 | +0.02 | -0.18 | -0.21 | -0.16 | +0.07 | +0.002 | -0.003 | +0.09 | -0.12 | +0.945 | +0.934 | +0.006 | +0.002 | +0.003 |
 
-- **No pairing changes sides** under any of the 28 variations, so D-020's
+- **No pairing changes sides** under any of the 28 variations (under the fresh
+  seed of R-13, inferrer against counter with no draw penalty is 49.94 ± 0.50,
+  even rather than reversed), so D-020's
   reversal condition does not fire. Two come close: inferrer against counter
   falls to 50.49 ± 0.50 with no draw penalty (`draw_penalty_0`), and planner
   against inferrer to 50.91 ± 0.50 with 76 tiles under pressman.
@@ -481,3 +483,109 @@ or of `rules` and `tiles` for the tile-set runs). Run 2026-12-20 with
 `scripts/run_stage5.sh 5000`, g++ 13.3, source md5
 `6e5ac53e8bb060583e41fb4dc4a0a5d7`. The tables are printed by
 `tools/stage5_tables.py` from the per-run CSVs.
+
+## R-13 Stage 5 under a fresh seed
+
+The 29 stage 5 runs of R-12, repeated with seed 100 000 000 instead of 1 to
+test the claims R-12 proposed (AV-007). Same command, games and build; only
+the seed differs. A first attempt with seed 2 is not evidence: game g is played
+from seed + g, so seed 2 shares all but one deal with seed 1 and matched it to
+within 0.03 standard errors on every figure (BUG-011). Seed 100 000 000 shares
+no deal with seed 1 in any experiment.
+
+**Ladder.** Each cell is the fresh-seed win rate in per cent; in brackets, its
+change from seed 1 in standard errors of the difference. Standard errors are
+0.46 to 0.50. The two seeds share no deals, so these z's are honest; but the
+runs of one seed do share their deals, so a seed's luck shifts all its runs
+together (greedy against random is 1 to 2 standard errors higher in most rows
+for that reason), and the 174 z's are not independent.
+
+| Run | greedy/random | counter/greedy | inferrer/greedy | inferrer/counter | planner/greedy | planner/inferrer |
+|---|---|---|---|---|---|---|
+| tiles56_wikipedia | 63.70 (+1.6) | 55.61 (-0.3) | 57.60 (+0.9) | 52.02 (-1.3) | 61.50 (+1.1) | 53.30 (-0.6) |
+| blocked_fewest | 63.71 (+1.7) | 55.60 (-0.3) | 57.60 (+0.9) | 51.98 (-1.4) | 61.48 (+1.1) | 53.33 (-0.6) |
+| blocked_subtract | 63.98 (+1.7) | 55.79 (-0.1) | 57.83 (+0.3) | 52.03 (-1.4) | 61.76 (+0.9) | 53.42 (-0.4) |
+| bridge_0 | 61.90 (+1.5) | 55.57 (-0.9) | 59.15 (-0.1) | 53.17 (-0.1) | 63.09 (+1.5) | 54.66 (+0.3) |
+| bridge_80 | 63.87 (+0.8) | 55.16 (-0.6) | 56.76 (+0.0) | 52.36 (-0.7) | 60.02 (+0.3) | 52.47 (-0.6) |
+| draw_penalty_0 | 63.15 (+1.7) | 52.90 (-1.3) | 52.87 (+0.5) | 49.94 (-0.8) | 56.66 (+0.6) | 53.50 (+0.3) |
+| draw_penalty_10 | 66.04 (+1.4) | 58.52 (-0.6) | 63.91 (+1.4) | 55.55 (-0.2) | 67.73 (-1.3) | 55.43 (+0.5) |
+| draws_1 | 64.34 (+0.8) | 55.42 (+0.0) | 59.80 (+1.4) | 53.35 (-0.6) | 63.18 (+0.8) | 53.30 (-1.6) |
+| draws_5 | 63.27 (-0.6) | 56.22 (-0.2) | 58.03 (-0.7) | 52.45 (+1.0) | 61.57 (+0.0) | 53.85 (-0.2) |
+| draws_unlimited | 63.60 (-0.5) | 57.56 (-0.9) | 59.42 (-2.0) | 52.44 (+0.8) | 62.99 (-0.3) | 53.62 (+0.9) |
+| empty_penalty_0 | 63.68 (+1.7) | 55.34 (-0.3) | 57.56 (+1.1) | 51.86 (-1.5) | 61.36 (+0.9) | 53.29 (-0.8) |
+| fail_penalty_0 | 63.77 (+1.1) | 55.52 (-0.1) | 57.79 (+1.7) | 52.52 (+0.1) | 61.27 (-0.1) | 53.83 (-0.7) |
+| fail_penalty_25 | 63.07 (+1.6) | 56.07 (-0.1) | 58.63 (+0.2) | 52.74 (-0.9) | 62.30 (+0.2) | 53.34 (-0.2) |
+| hexagon_0 | 58.27 (+0.8) | 57.12 (-0.3) | 59.89 (-2.2) | 53.33 (-0.2) | 64.29 (-0.1) | 54.41 (-0.4) |
+| hexagon_60_70 | 63.77 (+1.8) | 55.62 (-0.3) | 57.67 (+0.9) | 52.04 (-1.3) | 61.59 (+1.2) | 53.37 (-0.6) |
+| hexagon_double | 65.29 (+1.4) | 54.77 (-0.5) | 56.33 (+0.5) | 51.16 (-1.0) | 58.92 (-0.9) | 52.86 (-0.1) |
+| open_big_bonus | 62.86 (+1.3) | 54.86 (-1.0) | 56.91 (+0.1) | 51.98 (-1.1) | 60.36 (-0.4) | 53.33 (-0.7) |
+| open_no_bonus | 64.25 (+1.7) | 55.87 (-0.6) | 57.65 (+0.4) | 52.07 (-1.7) | 62.13 (+0.7) | 53.39 (-0.4) |
+| open_random | 63.64 (-1.1) | 58.49 (+0.6) | 59.89 (-0.1) | 52.83 (-0.1) | 64.34 (+0.9) | 53.89 (+0.3) |
+| out_bonus_0 | 66.23 (+1.4) | 55.55 (-0.6) | 57.38 (+0.6) | 51.94 (-1.2) | 60.73 (+0.9) | 52.57 (-0.5) |
+| out_bonus_50 | 61.67 (+1.5) | 55.13 (-0.5) | 57.64 (+1.4) | 51.93 (-1.3) | 61.89 (+1.0) | 53.77 (-0.9) |
+| target_200 | 60.47 (+1.6) | 54.30 (-0.0) | 55.56 (+0.2) | 51.06 (-1.3) | 58.71 (+0.0) | 52.72 (-0.5) |
+| target_800 | 68.73 (+1.3) | 58.21 (+0.2) | 60.47 (-0.5) | 53.46 (-1.0) | 65.90 (+0.3) | 55.25 (-0.1) |
+| tiles56_goliath | 64.04 (-0.8) | 58.43 (+0.4) | 60.39 (+0.3) | 52.43 (-0.8) | 64.24 (+0.4) | 53.78 (+0.3) |
+| tiles56_pressman | 63.77 (-0.6) | 57.63 (-1.0) | 59.23 (-2.0) | 52.54 (+0.8) | 62.56 (-1.0) | 53.57 (+0.9) |
+| tiles76_goliath | 68.06 (-0.2) | 56.46 (-1.5) | 58.80 (+1.0) | 51.40 (-1.2) | 61.63 (-0.6) | 53.21 (-0.7) |
+| tiles76_pressman | 68.83 (+1.0) | 56.80 (-1.1) | 57.23 (-1.9) | 51.30 (+0.2) | 59.58 (-1.1) | 50.36 (-0.8) |
+| tiles76_wikipedia | 66.95 (+0.0) | 54.23 (-0.9) | 55.11 (-1.2) | 51.84 (-0.1) | 59.17 (-1.3) | 53.55 (-0.3) |
+| two_side_40 | 64.18 (+1.9) | 55.44 (-0.6) | 58.00 (+1.7) | 51.84 (-1.3) | 61.32 (+1.1) | 53.40 (-0.6) |
+
+The largest change is 2.16 standard errors (`hexagon_0`, inferrer against
+greedy). No pairing favours the lower player under the fresh seed except
+inferrer against counter with no draw penalty, at 49.94 ± 0.50, which is even
+under both seeds (pooled 50.21 ± 0.35). Planner against inferrer with 76 tiles
+under pressman is 50.36 ± 0.50 (seed 1: 50.91; pooled 50.63 ± 0.35).
+
+**The figures the proposed claims cite,** seed 1 and the fresh seed:
+
+| Figure | Seed 1 | Seed 100 000 000 |
+|---|---|---|
+| C-018 opener's lead, default (points a round) | +19.47 ± 0.67 | +20.27 ± 0.67 |
+| C-018 … of which the bonus | 10.67 | 10.54 |
+| C-018 … of which the highest triple opening | 6.00 | 6.50 |
+| C-018 … of which moving first (`open_random`) | 2.80 ± 0.66 | 3.23 ± 0.66 |
+| C-018 opener top score, `open_random` | 51.69 ± 0.40 | 51.93 ± 0.40 |
+| C-018 opener's lead, `open_no_bonus` | +8.79 ± 0.65 | +9.72 ± 0.66 |
+| C-019 blocked rounds with 76 tiles (three presets) | 1.30–1.64% | 1.47–1.73% |
+| C-019 hexagons, 76 against 56 tiles | +57% to +79% | +58% to +79% |
+| C-019 bridges, 76 against 56 tiles | −31% to −35% | −33% to −35% |
+| C-019 greedy/random, change with 76 tiles | +3.63 to +4.34 | +3.25 to +5.06 |
+| C-019 counter, inferrer, planner against greedy, change with 76 tiles | −0.61 to −2.92 | −0.83 to −2.98 |
+| C-020 largest gap, `open_random` against goliath | 0.29 | 0.50 |
+| C-020 largest gap, `draws_unlimited` against pressman | 0.25 | 0.43 |
+| C-020 largest move of the five minor settings | 0.59 (`blocked_subtract`) | 0.48 (`two_side_40`) |
+| C-021 planner/greedy, draw penalty 0 / 5 / 10 | 56.21 / 60.71 / 68.62 | 56.66 / 61.50 / 67.73 |
+| C-021 planner/greedy, target 200 / 400 / 800 | 58.70 / 60.71 / 65.69 | 58.71 / 61.50 / 65.90 |
+| C-021 inferrer/counter, no draw penalty | 50.49 ± 0.50 | 49.94 ± 0.50 |
+
+Win rates carry ± 0.46 to 0.50; the splits of the opener's lead are
+differences of figures with about ± 0.66 each.
+
+- **No falsification condition of C-018 to C-021 fires** under the fresh seed,
+  and C-011's does not either (the 56-tile presets keep every pairing at least
+  2.02 points from even).
+- **Two statements give ranges the fresh seed falls outside**: greedy's gain
+  over random with 76 tiles (C-019 says 3.6 to 4.4; 3.25 to 5.06 here), and
+  how closely a single rule reproduces a preset (C-020 says 0.3 points; 0.50
+  here). Neither is a falsification condition.
+- **With 76 tiles the tile-counting players lose ground** against greedy
+  under every preset and both seeds, by 0.6 to 3.0 points; the fall is 2.0 to
+  4.3 standard errors in 12 of the 18 cases. C-019 says only that they gain
+  nothing.
+- **The draw penalty is the largest lever on every tile-counting pairing**
+  except planner against inferrer, under both seeds: it gives the largest move
+  up and down for counter, inferrer and planner against greedy and for
+  inferrer against counter. Planner against inferrer moves most with 76 tiles
+  under pressman (down 2.83 and 2.94). Greedy against random moves most
+  without the hexagon bonus (down 4.86 and 5.43) and with 76 tiles (up 5.64
+  and 5.13), more than with the target (C-021's statement says "the ladder").
+
+**Source:** `results/stage5_seed100000000/<run>.txt` and `.csv` (29 runs) and
+`results/stage5_seed100000000_results.csv` (4 731 rows, seed column
+100000000). Run 2026-12-20 with `scripts/run_stage5.sh 5000 16 100000000`,
+g++ 13.3, source md5 `5cc91bfa9db35ca8da344329fc01f9fc`. Tables and checks
+printed by `python3 tools/stage5_seed_check.py`. The overlapping seed 2 run is
+kept in `results/stage5_seed2/` as the evidence for BUG-011; it is not
+evidence for any claim.

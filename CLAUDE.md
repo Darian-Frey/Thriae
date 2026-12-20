@@ -1,9 +1,9 @@
 # CLAUDE.md
 
 Handoff for AI development sessions. Current state, not history: rewrite this
-file when the state changes. Last rewritten 2026-12-20, after the stage 5 run
-and analysis, the change of default rules (D-024), the licence and the first
-push.
+file when the state changes. Last rewritten 2026-12-20, after the stage 5 run,
+its analysis and its fresh-seed rerun, the change of default rules (D-024),
+the licence and the first push.
 
 ## Project
 
@@ -30,15 +30,22 @@ stage 5 proposed are waiting for the author.
     practice under `pressman` (BUG-009).
   - Experiments `ladder`, `selfplay`, `all`, `duel`, `rounds`, `triples`,
     `endgame`, and the race ladder: complete.
-- `scripts/run_stage5.sh` — complete; run at 5 000 games per seating on
-  2026-12-20 (16 cores, about 6 minutes).
+- `scripts/run_stage5.sh [games] [jobs] [seed]` — complete; run at 5 000
+  games per seating on 2026-12-20 (16 cores, about 6 minutes) under seed 1 and
+  again under seed 100 000 000. A seed other than 1 writes to
+  `results/stage5_seed<seed>/`.
 - `results/results.csv` — 958 rows, stages 1 to 4. Append-only.
 - `results/reports/` — the printed reports behind RESULTS.md, stages 1 to 4.
 - `results/stage5/` — the 29 stage 5 reports and per-run CSVs;
   `results/stage5_results.csv` — the same 4 731 rows merged. Treat both as
   append-only like `results.csv`.
+- `results/stage5_seed100000000/` and `results/stage5_seed100000000_results.csv`
+  — the fresh-seed rerun behind R-13. `results/stage5_seed2/` and its merged
+  CSV — a rerun under seed 2 that shares almost every deal with seed 1, kept
+  as the evidence for BUG-011 and not evidence for any claim. All append-only.
 - `tools/stage5_tables.py` — prints the RESULTS.md R-12 tables from
-  `results/stage5/*.csv`.
+  `results/stage5/*.csv`. `tools/stage5_seed_check.py [seed]` — prints the
+  R-13 comparison and checks the stage 5 claims' falsification conditions.
 - `archive/instrumented/` — three one-off builds of older versions behind
   R-04. They do not match the current source; do not build on them.
 - `tools/check_xrefs.py` — works; reports 0 undefined IDs.
@@ -52,21 +59,30 @@ stage 5 proposed are waiting for the author.
 
 ## Active task
 
-**Stage 5 is analysed (R-12); waiting for the author.**
+**Stage 5 is analysed (R-12) and confirmed on a fresh seed (R-13); waiting
+for the author.**
 
-1. The author adjudicates C-018 to C-021 (Proposed) and the proposed amendment
-   to C-011's statement. Record each decision in DECISIONS.md. The new claims
-   rest on seed 1 only, so a fresh-seed rerun of the runs they cite
-   (`--seed` other than 1) is the evidence they need for Supported (AV-007).
-2. BUG-010 (report header text) is open; the author decides whether to fix it.
+1. The author adjudicates C-018 to C-021 (Proposed) and the proposed
+   amendments to C-011, C-019, C-020 and C-021. Record each decision in
+   DECISIONS.md. The fresh-seed rerun (seed 100 000 000, R-13) fired no
+   falsification condition; C-018 and C-021 need no change to their figures,
+   C-019 and C-020 give ranges the fresh seed falls outside, and C-011's
+   proposed "2 to 4 points" should be "1 to 4". Any further fresh seed must be
+   far from 1 and from 1 ± 0x1000000: nearby seeds share almost every deal
+   (BUG-011).
+2. BUG-010 (report header text) and BUG-011 (nearby seeds share deals) are
+   open; the author decides whether to fix them. Fixing BUG-011 would change
+   every figure for every seed.
 3. Then stage 6, luck against skill (F-018, ROADMAP Phase 6). Do not start it
    before step 1 (D-020).
 
 Stage 5 findings, briefly: no ladder pairing changes sides under any of the
-28 variations, so no DECISIONS entry was needed. The presets differ in play
+28 variations under either seed (inferrer against counter with no draw penalty
+is even), so no DECISIONS entry was needed. The presets differ in play
 through the opening rule (goliath) and the draw limit (pressman) only. The
-draw penalty and the target move the skill edge most. The 76-tile set
-almost removes blocked rounds. The opener's lead is mostly the bonus and the
+draw penalty moves the tile-counting pairings most. The 76-tile set almost
+removes blocked rounds and shrinks the tile-counting players' edge over
+greedy. The opener's lead is mostly the bonus and the
 highest-triple rule; moving first is worth about 3 points a round.
 
 **Sanity check for any rerun of stage 5:** at 5 000 games per seating the run
@@ -157,6 +173,8 @@ Use exactly that compiler line. No `-march=native`, `-O3` or `-ffast-math`
 
 See ATTACK_VECTORS.md for the canonical list. The ones most likely to bite:
 
+- `--seed 2` is not a fresh run: game g uses seed + g, so nearby seeds share
+  almost every deal (BUG-011). Use a seed such as 100000000.
 - The default is `pressman` since 2026-12-20 (D-024). Almost every logged
   result is under `wikipedia`: pass `--rules wikipedia` to reproduce one.
 - The `wikipedia` preset is not faithful to Wikipedia (BUG-008). Do not "fix"
