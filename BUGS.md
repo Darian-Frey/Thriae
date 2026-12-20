@@ -65,8 +65,10 @@ to anything that consumes the CSV.
 **Notes.** Either compute the error or write an empty field. Related: the
 game-level binomial errors are themselves approximate (AV-014). Referenced by: F-015.
 
+## Fixed
+
 ### BUG-010: The report header shows an opening bonus that a random opener does not get
-**Status:** open
+**Status:** fixed (2026-12-20, at the author's decision)
 **Found:** 2026-12-20 (stage 5 analysis)
 **Location:** [src/triominoes_sim.cpp](src/triominoes_sim.cpp) `Rules::describe()`, the format string with `opening %s (+%d, 0-0-0 +%d more)`
 **Severity:** low
@@ -77,34 +79,12 @@ opening for the tile's value only (`playRound()`, the opening block; SPEC.md
 the header of `results/stage5/open_random.txt`. The goliath preset prints
 "+0" because it also sets both bonuses to 0.
 **Reproduction.** `build/triominoes_sim --exp selfplay --games 10 --set opening=random --out none | sed -n 2p`
-**Notes.** Fixing it changes printed text only, not play or the CSV. Referenced by: R-12.
-
-### BUG-011: Nearby seeds share almost every deal
-**Status:** open
-**Found:** 2026-12-20 (fresh-seed rerun of stage 5)
-**Location:** [src/triominoes_sim.cpp](src/triominoes_sim.cpp) `skillExperiment()`, `selfPlayExperiment()` and the other experiments: game `g` is played from seed `seed + g`
-**Severity:** medium (no wrong figure, but an easy way to mistake a repeat for a confirmation)
-**Description.** Because game `g` uses `seed + g`, a run under `--seed 2` plays
-games 0 to n−1 on the deals of seed 1's games 1 to n: all but one deal are
-shared. A rerun of stage 5 under seed 2 matched seed 1 to within 0.03 standard
-errors on all 174 ladder figures (`results/stage5_seed2/`), where independent
-samples would differ by about one. A seed gives fresh deals only if it is more
-than `games` away from every other seed used, and the table experiment adds
-0x1000000 (about 16.8 million) to the seed, so a seed of 100 000 000 or more
-is clear of seed 1 for every experiment up to that many games. The rounds,
-triples and endgame experiments hash the seed first (`splitmix(seed ^ …) + g`)
-and share the same flaw between nearby seeds.
-**Reproduction.** Compare `results/stage5/tiles56_wikipedia.csv` with
-`results/stage5_seed2/tiles56_wikipedia.csv`.
-**Notes.** No logged result is affected: every row of `results/results.csv`
-is seed 1. But the documents' advice to rerun with "`--seed` other than 1"
-was wrong and is corrected in CLAUDE.md. Fixing it (for example
-`splitmix(seed) + g`) would change every figure for every seed, so it falls
-under the frozen-results invariant: the author decides. Related: the planner
-robustness runs that AV-007 counts as a confirmation of D-009 were seed 1, on
-deals that include those of the scan. Referenced by: AV-007, R-12.
-
-## Fixed
+**Notes.** Fixing it changes printed text only, not play or the CSV. Fixed by
+printing the bonuses only with the highest-triple rule; a random opener now
+reads "random player, any tile (its value only)". Checked on every experiment:
+only the header of goliath and `opening=random` reports changes. The reports
+already logged (`results/stage5/open_random.txt`, the goliath reports) keep
+the old header. Referenced by: R-12.
 
 ### BUG-001: The self-test's bridge scenario was not a bridge
 **Status:** fixed (2026-12-18, stage 1)
@@ -185,7 +165,34 @@ assignment.
 
 ## Won't Fix
 
-None.
+### BUG-011: Nearby seeds share almost every deal
+**Status:** wontfix (2026-12-20, at the author's decision)
+**Found:** 2026-12-20 (fresh-seed rerun of stage 5)
+**Location:** [src/triominoes_sim.cpp](src/triominoes_sim.cpp) `skillExperiment()`, `selfPlayExperiment()` and the other experiments: game `g` is played from seed `seed + g`
+**Severity:** medium (no wrong figure, but an easy way to mistake a repeat for a confirmation)
+**Description.** Because game `g` uses `seed + g`, a run under `--seed 2` plays
+games 0 to n−1 on the deals of seed 1's games 1 to n: all but one deal are
+shared. A rerun of stage 5 under seed 2 matched seed 1 to within 0.03 standard
+errors on all 174 ladder figures (`results/stage5_seed2/`), where independent
+samples would differ by about one. A seed gives fresh deals only if it is more
+than `games` away from every other seed used, and the table experiment adds
+0x1000000 (about 16.8 million) to the seed, so a seed of 100 000 000 or more
+is clear of seed 1 for every experiment up to that many games. The rounds,
+triples and endgame experiments hash the seed first (`splitmix(seed ^ …) + g`)
+and share the same flaw between nearby seeds.
+**Reproduction.** Compare `results/stage5/tiles56_wikipedia.csv` with
+`results/stage5_seed2/tiles56_wikipedia.csv`.
+**Notes.** No logged result is affected: every row of `results/results.csv`
+is seed 1. But the documents' advice to rerun with "`--seed` other than 1"
+was wrong and is corrected in CLAUDE.md. Fixing it (for example
+`splitmix(seed) + g`) would change every figure for every seed and break the
+reproduction of every logged result, so the seeding stays as it is. The guard
+is in the documents instead: CLAUDE.md and `scripts/run_stage5.sh` warn
+against nearby seeds, and `tools/stage5_seed_check.py` refuses a seed within a
+million of 1 or of 1 ± 0x1000000. Decided in D-026; the claims it nearly
+misled are settled in D-025. Related: the planner
+robustness runs that AV-007 counts as a confirmation of D-009 were seed 1, on
+deals that include those of the scan. Referenced by: AV-007, R-12.
 
 ## Deferred
 

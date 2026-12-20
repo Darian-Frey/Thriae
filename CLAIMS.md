@@ -210,7 +210,7 @@ the skill ceiling, not the ceiling.
 **Status:** Supported
 **Domain:** Empirical
 **Authors:** Shane Hartley, Claude (2026-12-18; no Crucible review yet)
-**Related:** F-011, F-017, D-005, R-02, R-12, C-018, R-13
+**Related:** F-011, F-017, D-005, R-02, R-12, C-018, R-13, D-025
 
 **Statement.** With the highest triple opening for a bonus, the opener has the
 top round score 58.0% ± 0.4 of the time and averages 143.6 points to 124.2
@@ -226,7 +226,7 @@ exactly; the goliath opening rule alone (`open_random`) gives 51.69% ± 0.40 and
 132.2 to 129.4. The split between bonus, choice of opener and moving first is
 C-018.
 
-**Proposed amendment (2026-12-20, awaiting the author).** None to the
+**Amendment (2026-12-20, D-025).** None to the
 statement; the falsification condition did not fire. C-018 carries the new
 finding.
 
@@ -264,12 +264,17 @@ solved, and the race variant, which the solver does not cover.
 **Status:** Supported
 **Domain:** Empirical
 **Authors:** Shane Hartley, Claude (2026-12-18; no Crucible review yet)
-**Related:** F-003, D-005, AV-001, BUG-008, R-01, R-02, R-09, R-11, C-001, D-016, R-12, C-019, C-020, D-024, R-13
+**Related:** F-003, D-005, AV-001, BUG-008, R-01, R-02, R-09, R-11, C-001, D-016, R-12, C-019, C-020, D-024, R-13, D-025
 
-**Statement.** The ladder pairings run under all three presets (greedy/random,
-counter/greedy, inferrer/greedy, inferrer/counter, planner/inferrer) favour the
-same player under each, by at least 1.8 percentage points, and the gaps to
-greedy are slightly larger under pressman and goliath than under wikipedia.
+**Statement.** With the 56-tile set, the ladder pairings run under all three
+presets (greedy/random, counter/greedy, inferrer/greedy, inferrer/counter,
+planner/inferrer) favour the same player under each, by at least 1.8
+percentage points, and the gaps to greedy are 1 to 4 points larger under
+pressman and goliath than under wikipedia, because of their draw limit and
+opening rule (C-020). *(Amended 2026-12-20, D-025; the statement before read:
+"The ladder pairings run under all three presets … favour the same player
+under each, by at least 1.8 percentage points, and the gaps to greedy are
+slightly larger under pressman and goliath than under wikipedia.")*
 
 **Falsification conditions.** A rule preset faithful to a published rule book
 under which any of those pairings reverses by two standard errors.
@@ -289,11 +294,10 @@ changes sides under any of the 28 variations. Two qualifications. With the
 the 1.8-point margin in the statement. And the larger gaps under pressman and
 goliath come from one rule each, the draw limit and the opening rule (C-020).
 
-**Proposed amendment (2026-12-20, awaiting the author).** Restrict the
-statement to the 56-tile set, and replace "the gaps to greedy are slightly
-larger under pressman and goliath" with "the gaps to greedy are 2 to 4 points
-larger under pressman and goliath, because of their draw limit and opening
-rule (C-020)". Status unchanged.
+**Amendment (proposed 2026-12-20, adopted 2026-12-20 with "1 to 4 points",
+D-025).** Restrict the statement to the 56-tile set, and replace "the gaps to
+greedy are slightly larger under pressman and goliath" with the range and
+cause above. Status unchanged.
 
 **Fresh-seed evidence (R-13, 2026-12-20).** Under seed 100 000 000 every 56-tile
 pairing under the three presets favours the same player by at least 2.02 points
@@ -303,8 +307,8 @@ which supports restricting the statement to the 56-tile set as proposed. The
 proposed "2 to 4 points" does not hold: the gaps of counter, inferrer and
 planner to greedy are larger under pressman and goliath than under wikipedia
 by 2.35 to 3.64 points under seed 1 but 1.06 to 2.82 under the fresh seed
-(planner under pressman the smallest). The amendment should read "1 to 4
-points".
+(planner under pressman the smallest). The amendment was adopted with "1 to
+4 points".
 
 ### C-012 The low triples are the tiles most often left in hand
 **Status:** Supported
@@ -416,10 +420,10 @@ searched.
 with a scholarly index before the article makes this statement (Phase 8).
 
 ### C-018 The opener's advantage is the bonus and the choice of opener, hardly moving first
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Empirical
-**Authors:** Claude (2026-12-20, stage 5; awaiting the author)
-**Related:** C-009, F-017, R-12, R-13
+**Authors:** Claude (2026-12-20, stage 5); Shane Hartley (adjudicated 2026-12-20, D-025)
+**Related:** C-009, F-017, R-12, R-13, D-025
 
 **Statement.** Under the wikipedia preset with 56 tiles, the opener leads the
 other player by 19.5 ± 0.7 points a round (all-greedy table). About 10.7 of
@@ -434,33 +438,39 @@ opener's top-score rate is above 53%; or in which removing the bonus alone
 (`open_no_bonus`) leaves a lead above 12 points.
 
 **Current evidence.** R-12, runs `tiles56_wikipedia`, `open_no_bonus`,
-`open_random`, `open_big_bonus`, all from seed 1 (not fresh seeds).
+`open_random`, `open_big_bonus`, from seed 1; R-13, the same runs from seed
+100 000 000.
 
 **Fresh-seed evidence (R-13, 2026-12-20).** Under seed 100 000 000 the lead is
 20.27 ± 0.67: bonus 10.54, highest triple opening 6.50, moving first
 3.23 ± 0.66; the opener's top-score rate with a random opener and no bonus is
 51.93% ± 0.40, and the lead in `open_no_bonus` 9.72. No falsification
-condition fires. No amendment proposed.
+condition fires. No amendment. Supported on both seeds (D-025).
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
 ### C-019 The 76-tile set removes blocked rounds but not the need to count
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Empirical
-**Authors:** Claude (2026-12-20, stage 5; awaiting the author)
-**Related:** F-004, F-017, R-12, C-011, R-13
+**Authors:** Claude (2026-12-20, stage 5); Shane Hartley (adjudicated 2026-12-20, D-025)
+**Related:** F-004, F-017, R-12, C-011, R-13, D-025
 
 **Statement.** Under each of the three presets, replacing the 56-tile set with
 the 76-tile set cuts blocked rounds from 27–29% to under 2%, increases hexagons
 by more than half and cuts bridges by about a third. Greedy's lead over random
-grows by 3.6 to 4.4 points, but no tile-counting player's lead over greedy
-grows by more than half a point.
+grows by 3 to 5 points, but every tile-counting player's lead over greedy
+shrinks, by 0.6 to 3.0 points. *(Amended 2026-12-20, D-025; the last sentence
+before read: "Greedy's lead over random grows by 3.6 to 4.4 points, but no
+tile-counting player's lead over greedy grows by more than half a point.")*
 
 **Falsification conditions.** A rerun in which, with 76 tiles, blocked rounds
 exceed 5% under any preset, or counter, inferrer or planner against greedy
-rises by more than three standard errors over its 56-tile figure.
+rises by more than three standard errors over its 56-tile figure, or any of
+them is higher with 76 tiles than with 56 under the same preset by more than
+two standard errors of the difference.
 
-**Current evidence.** R-12, the six `tiles56_*` and `tiles76_*` runs.
+**Current evidence.** R-12, the six `tiles56_*` and `tiles76_*` runs (seed 1);
+R-13, the same runs (seed 100 000 000).
 
 **Fresh-seed evidence (R-13, 2026-12-20).** Under seed 100 000 000 blocked rounds
 with 76 tiles are 1.47–1.73%, hexagons rise by 58–79% and bridges fall by
@@ -471,26 +481,26 @@ every preset and both seeds counter, inferrer and planner each lose 0.6 to 3.0
 points against greedy with 76 tiles, by 2.0 to 4.3 standard errors in 12 of
 the 18 cases.
 
-**Proposed amendment (2026-12-20, awaiting the author).** Replace the last
-sentence with: "Greedy's lead over random grows by 3 to 5 points, but every
-tile-counting player's lead over greedy shrinks, by 0.6 to 3.0 points." Add to
-the falsification conditions: "or in which any of them rises with 76 tiles."
-Status unchanged.
+**Amendment (proposed and adopted 2026-12-20, D-025).** The last sentence of
+the statement and the last falsification condition, as above. The condition
+was proposed as "any of them rises with 76 tiles"; it was given a two-standard-
+error margin when adopted, because the smallest observed fall (0.61 points)
+is about one standard error and noise alone could make one cell rise.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
 ### C-020 The three rule books differ in play through two rules only
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Empirical
-**Authors:** Claude (2026-12-20, stage 5; awaiting the author)
-**Related:** C-011, D-005, F-003, R-01, R-12, D-024, R-13
+**Authors:** Claude (2026-12-20, stage 5); Shane Hartley (adjudicated 2026-12-20, D-025)
+**Related:** C-011, D-005, F-003, R-01, R-12, D-024, R-13, D-025
 
 **Statement.** Of the settings that distinguish the goliath and pressman
 presets from the default, only the opening rule (goliath) and the unlimited
 draw (pressman) change the ladder. Changing either alone reproduces the
-preset's ladder to within 0.3 points on all six pairings; every other
+preset's ladder to within 0.5 points on all six pairings; every other
 distinguishing setting, changed alone, moves no pairing by more than 0.6
-points.
+points. *(Amended 2026-12-20, D-025: "0.3 points" became "0.5 points".)*
 
 **Falsification conditions.** A rerun in which `open_random` and the goliath
 preset, or `draws_unlimited` and the pressman preset, differ by more than three
@@ -498,7 +508,7 @@ standard errors on any ladder pairing, or in which `empty_penalty_0`,
 `hexagon_60_70`, `two_side_40`, `blocked_fewest` or `blocked_subtract` moves a
 pairing by more than three standard errors.
 
-**Current evidence.** R-12. The table statistics agree as well (blocked rounds,
+**Current evidence.** R-12 (seed 1), R-13 (seed 100 000 000). The table statistics agree as well (blocked rounds,
 tiles drawn, failed turns). Interactions between the minor settings were not
 tested separately; they could cancel.
 
@@ -510,22 +520,26 @@ so no falsification condition fires, but the stated 0.3 points is exceeded.
 Tiles drawn per round match as well (+0.653 against +0.651; +0.502 against
 +0.513).
 
-**Proposed amendment (2026-12-20, awaiting the author).** Change "to within 0.3
-points" to "to within 0.5 points". Status unchanged.
+**Amendment (proposed and adopted 2026-12-20, D-025).** "to within 0.3 points"
+became "to within 0.5 points".
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 
 ### C-021 The draw penalty and the game length set the size of the skill edge
-**Status:** Proposed
+**Status:** Supported
 **Domain:** Empirical
-**Authors:** Claude (2026-12-20, stage 5; awaiting the author)
-**Related:** C-001, F-017, F-018, R-12, R-13
+**Authors:** Claude (2026-12-20, stage 5); Shane Hartley (adjudicated 2026-12-20, D-025)
+**Related:** C-001, F-017, F-018, R-12, R-13, D-025
 
-**Statement.** Of the 28 rule variations tried, the draw penalty and the target
-score move the ladder most. Planner against greedy is 56.21% ± 0.50 with no
+**Statement.** Of the 28 rule variations tried, the draw penalty moves counter,
+inferrer and planner against greedy, and inferrer against counter, further
+than any other, in both directions; after it the target score moves planner
+against greedy most. Planner against greedy is 56.21% ± 0.50 with no
 draw penalty, 60.71% ± 0.49 at the default 5 points and 68.62% ± 0.46 at 10;
 58.70% to 200 and 65.69% ± 0.47 to 800. Inferrer against counter is
-indistinguishable from even with no draw penalty (50.49% ± 0.50).
+indistinguishable from even with no draw penalty (50.49% ± 0.50). *(Amended
+2026-12-20, D-025; the first sentence before read: "Of the 28 rule variations
+tried, the draw penalty and the target score move the ladder most.")*
 
 **Falsification conditions.** A rerun with fresh seeds in which planner against
 greedy is not monotone in the draw penalty (0, 5, 10) or in the target (200,
@@ -533,8 +547,8 @@ greedy is not monotone in the draw penalty (0, 5, 10) or in the target (200,
 against greedy by more than the draw penalty at 10 does.
 
 **Current evidence.** R-12, runs `draw_penalty_0`, `draw_penalty_10`,
-`target_200`, `target_800` and the default, all from seed 1. Bears on stage 6
-(F-018).
+`target_200`, `target_800` and the default, from seed 1; R-13, the same runs
+from seed 100 000 000. Bears on stage 6 (F-018).
 
 **Fresh-seed evidence (R-13, 2026-12-20).** Under seed 100 000 000 planner
 against greedy is 56.66, 61.50 and 67.73 at draw penalties 0, 5 and 10, and
@@ -548,10 +562,11 @@ pressman. What holds under both seeds is that the draw penalty gives the
 largest move, up and down, of counter, inferrer and planner against greedy and
 of inferrer against counter.
 
-**Proposed amendment (2026-12-20, awaiting the author).** Replace the first
-sentence with: "Of the 28 rule variations tried, the draw penalty moves the
-tile-counting pairings most, and after it the target score moves planner
-against greedy most." Status unchanged.
+**Amendment (proposed and adopted 2026-12-20, D-025).** The first sentence of
+the statement, as above. The wording proposed first ("moves the tile-counting
+pairings most") was narrowed when adopted: planner against inferrer moves
+most with 76 tiles under pressman, so the four pairings the draw penalty does
+move most are named.
 
 **Reversal conditions.** Refuted if the falsification condition fires.
 

@@ -588,6 +588,10 @@ so that the author could run it on his own machine.
 **Reversal conditions.** Reorder if stage 5 shows a rule dependence large
 enough that stages 6 and 7 should be run under a different default (D-005).
 
+**Note (2026-12-20).** Stage 5 is analysed and its claims adjudicated (R-12,
+R-13, D-025). No ladder pairing changed sides, so the reversal condition did
+not fire, and stage 6 may start.
+
 ### D-021 Testing a policy by forcing it on identical deals
 **Decided:** 2026-12-18
 **Recorded:** 2026-12-18
@@ -715,3 +719,83 @@ edition. His set is Tri-Ominos, the Pressman name (D-005, 2026-12-20). The
 **Reversal conditions.** The author's own table turns out to differ from the
 Pressman book in a way that moves the ladder (the opening rule or the draw
 limit, C-020); then add a preset for his house rules and make that the default.
+
+### D-025 The stage 5 claims are adjudicated
+**Decided:** 2026-12-20
+**Recorded:** 2026-12-20
+**Status:** Accepted
+**Authors:** Shane Hartley (decision), Claude (proposals and evidence)
+**Related:** C-009, C-011, C-018, C-019, C-020, C-021, R-12, R-13, AV-007, D-020, BUG-011
+
+**Context.** Stage 5 (R-12) proposed C-018 to C-021 and amendments to C-011,
+all from seed 1. AV-007 asks for a fresh-seed run before a claim is quoted;
+the rerun under seed 100 000 000 (R-13) fired no falsification condition but
+showed that three statements gave ranges or scopes the fresh seed does not
+bear out. A first rerun under seed 2 was not evidence (BUG-011).
+
+**Options.**
+- **A. Adopt the claims as first proposed.** Rejected: C-019's greedy range,
+  C-020's 0.3 points and C-011's "2 to 4 points" are contradicted by R-13,
+  and C-021's "the ladder" is wrong for greedy against random.
+- **B. Adopt them as amended on the evidence of both seeds.** Chosen, at the
+  author's decision on Claude's recommendation.
+- **C. Hold them at Proposed for a third seed.** Rejected: no condition came
+  near firing, and the stage 6 work does not need more.
+
+**Decision.** Option B.
+- C-018 Supported, unchanged.
+- C-019 Supported, amended: greedy's lead over random grows by 3 to 5 points
+  and every tile-counting player's lead over greedy shrinks, by 0.6 to 3.0;
+  falsified also if any of them rises by more than two standard errors with
+  76 tiles (the margin added on adoption, since the smallest fall is about one
+  standard error).
+- C-020 Supported, amended: within 0.5 points, not 0.3.
+- C-021 Supported, amended: the draw penalty moves counter, inferrer and
+  planner against greedy, and inferrer against counter, most; after it the
+  target moves planner against greedy most. Narrowed on adoption from "the
+  tile-counting pairings", which would have included planner against
+  inferrer.
+- C-011 stays Supported, amended: restricted to 56 tiles, gaps 1 to 4 points
+  larger under pressman and goliath because of their draw limit and opening
+  rule (the proposal said 2 to 4).
+- C-009 needs no amendment.
+
+**Consequences.** CLAIMS.md has 18 Supported claims, two Proposed (C-015,
+C-016) and one Refuted. Each amended statement keeps its old wording in a
+note. Stage 6 may start (D-020). None of these claims has had an adversarial
+review.
+
+**Reversal conditions.** Any of the claims' falsification conditions firing
+in a later run; each claim is then handled on its own.
+
+### D-026 The seeding stays as it is, though nearby seeds share deals
+**Decided:** 2026-12-20
+**Recorded:** 2026-12-20
+**Status:** Accepted
+**Authors:** Shane Hartley (decision), Claude (analysis)
+**Related:** BUG-011, D-004, AV-004, AV-007, R-13
+
+**Context.** Game g is played from seed + g, so runs whose seeds are closer
+than their number of games share deals (BUG-011). A rerun under seed 2 was
+almost a copy of seed 1.
+
+**Options.**
+- **A. Hash the seed per game** (for example `splitmix(seed) + g`). Nearby
+  seeds would be independent, but every figure for every seed would change,
+  BUILD.md's regression checks with them, and no logged result could be
+  reproduced by the current build. Rejected.
+- **B. Keep the seeding and guard against the mistake.** Chosen: the
+  documents say to use a seed far from 1, such as 100 000 000, and
+  `tools/stage5_seed_check.py` refuses a seed within a million of 1 or of
+  1 ± 0x1000000.
+
+**Decision.** Option B, at the author's decision on Claude's recommendation.
+BUG-011 is wontfix.
+
+**Consequences.** Every logged figure stays reproducible. A fresh-seed run
+must pick its seed with care; any future experiment that adds its own offset
+to the seed must be checked for overlap in the same way.
+
+**Reversal conditions.** A change that alters play for every seed anyway (a
+rules or engine fix that invalidates the logged figures); then fix the
+seeding in the same change.

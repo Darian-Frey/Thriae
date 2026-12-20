@@ -74,7 +74,7 @@ Phases are append-only. Results for completed phases are in RESULTS.md.
 
 ## Phase 5 — Game design
 **Goal:** Find out what the designers' choices do: the 20 missing tiles, the opening rule, and each scoring rule.
-**Status:** Analysed (2026-12-20); the proposed claims await the author
+**Status:** Complete (2026-12-20; claims adjudicated in D-025)
 **Features delivered:** F-017
 **Deliverables:**
 - [x] `scripts/run_stage5.sh`: 29 runs, each the ladder and the all-greedy table under one variation
@@ -84,7 +84,7 @@ Phases are append-only. Results for completed phases are in RESULTS.md.
 - [x] Rule sensitivity: a table of each variation's effect on the ladder and the table statistics, flagging any that reverses a pairing
 - [x] Write the analysis into RESULTS.md R-12 and add or revise claims (C-009, C-011; new C-018 to C-021, Proposed)
 - [x] Rerun under a fresh seed (100 000 000; RESULTS.md R-13): no falsification condition fires
-- [ ] The author adjudicates C-018 to C-021 and the proposed amendments to C-011, C-019, C-020 and C-021
+- [x] The author adjudicates C-018 to C-021 and the amendments to C-011, C-019, C-020 and C-021 (2026-12-20, D-025): all Supported, three amended
 **Acceptance:** R-12 written with sources; every changed or new claim has a falsification condition; any reversal of a ladder pairing recorded as a DECISIONS entry (D-020's reversal condition). Met: no pairing reversed, so no DECISIONS entry was needed.
 **Notes:** Run on the author's 16-core machine with g++ 13.3; the default run reproduced the stage 1 ladder exactly. The new claims were rerun under seed 100 000 000 (R-13), which makes them eligible for Supported; a first rerun under seed 2 shared almost every deal with seed 1 and is not evidence (BUG-011).
 

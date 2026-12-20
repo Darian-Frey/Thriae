@@ -162,13 +162,19 @@ struct Rules {
                                      : "until something fits");
             return buf;
         }
+        // A random opener scores the tile's value only (playRound), so the
+        // triple bonuses are shown only with the highest-triple rule (BUG-010).
+        char open[80];
+        if (opening == Opening::HighestTriple)
+            std::snprintf(open, sizeof open, "highest triple (+%d, 0-0-0 +%d more)", openTripleBonus, openZeroExtra);
+        else
+            std::snprintf(open, sizeof open, "random player, any tile (its value only)");
         std::snprintf(buf, sizeof buf,
-                      "%s%s%s | %d tiles | opening %s (+%d, 0-0-0 +%d more) | draw -%d x %s, fail -%d, "
+                      "%s%s%s | %d tiles | opening %s | draw -%d x %s, fail -%d, "
                       "empty pool -%d | bridge %d, two sides %d, hexagons %d/%d/%d | out +%d | blocked: %s | "
                       "target %d",
-                      name.c_str(), overrides.empty() ? "" : " + ", overrides.c_str(), allTiles ? 76 : 56,
-                      opening == Opening::HighestTriple ? "highest triple" : "random player, any tile",
-                      openTripleBonus, openZeroExtra, drawPenalty,
+                      name.c_str(), overrides.empty() ? "" : " + ", overrides.c_str(), allTiles ? 76 : 56, open,
+                      drawPenalty,
                       maxDraws ? std::to_string(maxDraws).c_str() : "unlimited", failPenalty, emptyPenalty,
                       bridge, twoSide, hex[1], hex[2], hex[3], outBonus,
                       blocked == Blocked::LowestCollectsDifference ? "lowest hand collects differences"

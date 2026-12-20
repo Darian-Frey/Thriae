@@ -164,11 +164,13 @@ reader of the article who wants to reproduce a figure.
 ### F-017 Stage 5 batch
 **Priority:** Should
 **Acceptance:**
-- `scripts/run_stage5.sh [games] [jobs]` builds, self-tests, runs 29 rule
-  variations in parallel and merges their CSVs into `results/stage5_results.csv`
+- `scripts/run_stage5.sh [games] [jobs] [seed]` builds, self-tests, runs 29
+  rule variations in parallel and merges their CSVs into
+  `results/stage5_results.csv` (or `results/stage5_seed<seed>_results.csv`)
 **Status:** Complete (Phase 5) — run at 5 000 games per seating on 2026-12-20
-and analysed in R-12; `tools/stage5_tables.py` prints the R-12 tables from the
-per-run CSVs
+and analysed in R-12; rerun under seed 100 000 000 (R-13); claims adjudicated
+in D-025. `tools/stage5_tables.py` prints the R-12 tables and
+`tools/stage5_seed_check.py` the R-13 comparison
 **Notes:** Referenced by: C-009, C-018, C-019, C-021, D-022.
 
 ### Planned

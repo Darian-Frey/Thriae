@@ -1,9 +1,9 @@
 # CLAUDE.md
 
 Handoff for AI development sessions. Current state, not history: rewrite this
-file when the state changes. Last rewritten 2026-12-20, after the stage 5 run,
-its analysis and its fresh-seed rerun, the change of default rules (D-024),
-the licence and the first push.
+file when the state changes. Last rewritten 2026-12-20, after stage 5 was
+run, rerun on a fresh seed and adjudicated (D-025), the simulator was sped up
+and threaded, the default rules changed (D-024) and the licence was chosen.
 
 ## Project
 
@@ -52,9 +52,10 @@ stage 5 proposed are waiting for the author.
 - `archive/instrumented/` — three one-off builds of older versions behind
   R-04. They do not match the current source; do not build on them.
 - `tools/check_xrefs.py` — works; reports 0 undefined IDs.
-- Documents — written 2026-12-18, stage 5 added 2026-12-20. CLAIMS.md has 14
-  Supported claims, six Proposed (C-015, C-016, and C-018 to C-021 from
-  stage 5) and one Refuted; none has had an adversarial review.
+- Documents — written 2026-12-18, stage 5 added 2026-12-20. CLAIMS.md has 18
+  Supported claims, two Proposed (C-015, C-016) and one Refuted; none has had
+  an adversarial review. The stage 5 claims were adjudicated on 2026-12-20
+  (D-025).
 - `LICENSE` — MIT, the whole repository (D-018).
 - Git: on `main`, pushed to the public repository
   github.com/Darian-Frey/Thriae. The local folder is `thriae` (D-019).
@@ -62,26 +63,23 @@ stage 5 proposed are waiting for the author.
 
 ## Active task
 
-**Stage 5 is analysed (R-12) and confirmed on a fresh seed (R-13); waiting
-for the author.**
+**Stage 5 is finished: analysed (R-12), confirmed on a fresh seed (R-13) and
+its claims adjudicated (D-025). Next: stage 6, luck against skill.**
 
-1. The author adjudicates C-018 to C-021 (Proposed) and the proposed
-   amendments to C-011, C-019, C-020 and C-021. Record each decision in
-   DECISIONS.md. The fresh-seed rerun (seed 100 000 000, R-13) fired no
-   falsification condition; C-018 and C-021 need no change to their figures,
-   C-019 and C-020 give ranges the fresh seed falls outside, and C-011's
-   proposed "2 to 4 points" should be "1 to 4". Any further fresh seed must be
-   far from 1 and from 1 ± 0x1000000: nearby seeds share almost every deal
-   (BUG-011).
-2. BUG-010 (report header text) and BUG-011 (nearby seeds share deals) are
-   open; the author decides whether to fix them. Fixing BUG-011 would change
-   every figure for every seed.
-3. Then stage 6, luck against skill (F-018, ROADMAP Phase 6). Do not start it
-   before step 1 (D-020).
+1. Stage 6 (F-018, ROADMAP Phase 6): how many games before the better player
+   is reliably ahead, and how much of an evening's result is luck. D-020 lets
+   it start. The draw penalty and the target set the size of the skill edge
+   (C-021), so they are the natural settings to vary. Plan the stage with the
+   author before running it.
+2. Any fresh-seed run must use a seed far from 1 and from 1 ± 0x1000000, such
+   as 100 000 000: nearby seeds share almost every deal, and the seeding stays
+   as it is (BUG-011, D-026).
+3. D-011's reversal condition has partly fired now that `ladder` and `duel`
+   are threaded (IMP-003); the author decides whether to revisit it.
 
 Stage 5 findings, briefly: no ladder pairing changes sides under any of the
 28 variations under either seed (inferrer against counter with no draw penalty
-is even), so no DECISIONS entry was needed. The presets differ in play
+is even), so D-020's reversal condition did not fire. The presets differ in play
 through the opening rule (goliath) and the draw limit (pressman) only. The
 draw penalty moves the tile-counting pairings most. The 76-tile set almost
 removes blocked rounds and shrinks the tile-counting players' edge over
@@ -100,7 +98,8 @@ Do not guess these; ask, and record the answers in DECISIONS.md.
 
 Answered 2026-12-20: his set is Tri-Ominos and `pressman` is the default
 (D-005, D-024); the race variant opens as usual and a player who cannot place
-draws one tile and the turn ends (D-013); the licence is MIT (D-018).
+draws one tile and the turn ends (D-013); the licence is MIT (D-018); the
+stage 5 claims as amended (D-025); BUG-010 fixed, BUG-011 left (D-026).
 
 - Does his own table follow the Pressman book on the opening, the draw limit,
   the empty-pool penalty and blocked rounds? The opening rule and the draw

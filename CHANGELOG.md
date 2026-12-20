@@ -8,8 +8,8 @@ ROADMAP.md in which they were made, oldest first.
 
 ## [Unreleased]
 
-Stage 5 (F-017) has been run and analysed; its proposed claims await the
-author. Stage 6 may start once they are settled (D-020).
+Stage 5 (F-017) has been run, rerun on a fresh seed and adjudicated (D-025).
+Stage 6 may start (D-020).
 
 ### Added
 - F-017 stage 5 run at 5 000 games per seating: 29 reports in
@@ -34,6 +34,12 @@ author. Stage 6 may start once they are settled (D-020).
   in `results/stage5_seed2/` as the evidence
 
 ### Changed
+- D-025: C-018 to C-021 Supported, C-019, C-020 and C-021 amended; C-011
+  amended (56 tiles only, gaps 1 to 4 points larger under pressman and
+  goliath). Old wordings kept in notes. D-020 noted: stage 6 may start
+- D-026: the seeding stays as it is; BUG-011 is wontfix
+- BUG-010 fixed: the report header shows the opening bonus only with the
+  highest-triple rule. Printed text only; no figure changes
 - IMP-003 applied to `ladder` and `duel`: games are played on every core
   (`--threads N`, default one per core) and summed in the original order, so
   every figure is identical whatever the thread count. Checked at 1, 3 and 16
