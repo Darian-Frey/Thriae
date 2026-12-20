@@ -21,6 +21,8 @@ author. Stage 6 may start once they are settled (D-020).
   levers on skill
 - BUG-010 the report header shows an opening bonus that a random opener does
   not get (open)
+- `LICENSE`: MIT, for the whole repository (D-018)
+- IMP-013 check the planner and rollout settings under the pressman rules
 
 ### Changed
 - C-001, C-009, C-011 given the stage 5 evidence; an amendment to C-011's
@@ -29,6 +31,16 @@ author. Stage 6 may start once they are settled (D-020).
 - D-005, D-013 record the author's answers: his set is Tri-Ominos (Pressman);
   the race variant opens as usual, so SPEC.md §3.7 and AV-012 no longer call
   the opening an assumption. No preset changed
+- D-024 the default rule set is now `pressman`, at the author's request. No
+  preset changed: `main()` starts from `Rules::pressman()`, and the self-test
+  resets to `wikipedia` itself. This alters play for any command without
+  `--rules`, so BUILD.md's regression checks now name `--rules wikipedia`
+  (figures unchanged) and gain a check of the new default; the stage 5 script
+  pins its variations to `--rules wikipedia`
+- D-013 the author confirmed the race draw rule: draw one tile and the turn
+  ends
+- D-009, D-010 linked to IMP-013 (check the planner and rollout settings under
+  the new default)
 - D-019 the project is named Thriae and its folder is `thriae`; the binary
   stays `triominoes_sim`
 - D-023 the article is titled *Luck and Skill in Triominoes* (F-021)

@@ -9,6 +9,8 @@ Section IDs (R-01, R-02, …) are stable and append-only.
 Conventions:
 
 - Two players and the `wikipedia` rule preset unless stated. Games are to 400.
+  `wikipedia` was the default when these runs were made; since D-024 the
+  default is `pressman`, so reproduce them with `--rules wikipedia`.
 - "± x" is one standard error.
 - A pairing "A vs B" is one A against a table of B, every seating of every
   seed; the figure is A's share of wins.

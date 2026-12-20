@@ -22,8 +22,8 @@ yet done against a physical copy.
 **Related decisions.** D-005, D-016.
 **Related claims.** C-011.
 **History.** Stage 1 found the first version had no two-sided bonus and used
-100 for a double hexagon. BUG-008 records that the default preset still departs
-from its namesake.
+100 for a double hexagon. BUG-008 records that the `wikipedia` preset, the
+default until D-024, still departs from its namesake.
 
 ### AV-002 An engine defect plays or scores the game wrongly
 **Severity:** Critical
@@ -46,7 +46,8 @@ was a defect in a test, not the engine.
 **Description.** The race variant comes from the author's description. A
 misreading changes the game being studied.
 **Detection.** Manual: confirm SPEC.md §3.7 with the author. The opening rule
-was confirmed on 2026-12-20 ("starts as usual", D-013).
+was confirmed on 2026-12-20 ("starts as usual", D-013), and so was the draw
+rule: draw one tile and the turn ends.
 **Related decisions.** D-013.
 **Related claims.** C-013.
 **History.** The draw rule was first read two ways, both wrong; the author

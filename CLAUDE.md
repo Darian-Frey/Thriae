@@ -2,7 +2,8 @@
 
 Handoff for AI development sessions. Current state, not history: rewrite this
 file when the state changes. Last rewritten 2026-12-20, after the stage 5 run
-and analysis.
+and analysis, the change of default rules (D-024), the licence and the first
+push.
 
 ## Project
 
@@ -18,9 +19,10 @@ stage 5 proposed are waiting for the author.
 ## Current state
 
 - `src/triominoes_sim.cpp` — the whole simulator, about 2 100 lines. Works;
-  the self-test passes. Unchanged since the last chat-session build
-  (md5 `6e5ac53e8bb060583e41fb4dc4a0a5d7`).
-  - Engine, rule presets (`wikipedia` default, `pressman`, `goliath`, `race`),
+  the self-test passes. Changed once since the chat session, on 2026-12-20, to
+  make `pressman` the default (D-024; md5 `5cc91bfa9db35ca8da344329fc01f9fc`).
+  No preset changed; `--rules wikipedia` reproduces every earlier figure.
+  - Engine, rule presets (`pressman` default, `wikipedia`, `goliath`, `race`),
     56- and 76-tile sets: complete.
   - Players random, greedy, counter, inferrer, flexible, planner, rollout:
     complete.
@@ -43,8 +45,10 @@ stage 5 proposed are waiting for the author.
 - Documents — written 2026-12-18, stage 5 added 2026-12-20. CLAIMS.md has 14
   Supported claims, six Proposed (C-015, C-016, and C-018 to C-021 from
   stage 5) and one Refuted; none has had an adversarial review.
-- Not present: `LICENSE` (D-018, the author's choice), a Makefile (IMP-002),
-  version control history (everything so far was built in one chat session).
+- `LICENSE` — MIT, the whole repository (D-018).
+- Git: on `main`, pushed to the public repository
+  github.com/Darian-Frey/Thriae. The local folder is `thriae` (D-019).
+- Not present: a Makefile (IMP-002).
 
 ## Active task
 
@@ -75,15 +79,16 @@ stop and log it: the build differs (AV-004).
 
 Do not guess these; ask, and record the answers in DECISIONS.md.
 
-- His set is Tri-Ominos, the Pressman name (D-005, answered 2026-12-20).
-  Still open: should the default preset become `pressman`, and does his table
-  follow the Pressman book on the opening, draw limit, empty-pool penalty and
-  blocked rounds? This also decides how to resolve BUG-008.
-- The race variant starts as usual (D-013, answered 2026-12-20). Still open:
-  confirm that a player who cannot place draws one tile and the turn passes,
-  as recorded in BUG-005, given his new wording "pick up a new one until there
-  are no tiles left".
-- Licence (D-018).
+Answered 2026-12-20: his set is Tri-Ominos and `pressman` is the default
+(D-005, D-024); the race variant opens as usual and a player who cannot place
+draws one tile and the turn ends (D-013); the licence is MIT (D-018).
+
+- Does his own table follow the Pressman book on the opening, the draw limit,
+  the empty-pool penalty and blocked rounds? The opening rule and the draw
+  limit are the two that move the ladder (C-020); a difference there would
+  call for a house-rules preset (D-024's reversal condition).
+- BUG-008: rename the `wikipedia` preset, or add a faithful one under a new
+  name, or leave it?
 
 ## Invariants
 
@@ -148,10 +153,12 @@ Use exactly that compiler line. No `-march=native`, `-O3` or `-ffast-math`
 
 See ATTACK_VECTORS.md for the canonical list. The ones most likely to bite:
 
-- The default preset is named `wikipedia` but is not faithful to Wikipedia
-  (BUG-008). Do not "fix" it in place.
-- `--exp endgame --rules pressman` does not finish at the default budget
-  (BUG-009).
+- The default is `pressman` since 2026-12-20 (D-024). Almost every logged
+  result is under `wikipedia`: pass `--rules wikipedia` to reproduce one.
+- The `wikipedia` preset is not faithful to Wikipedia (BUG-008). Do not "fix"
+  it in place.
+- `--exp endgame` under `pressman`, which is now the default, does not finish
+  at the default budget (BUG-009). Pass `--rules wikipedia`.
 - `--exp all`, `ladder`, `duel` and the race are single-threaded; `rounds`,
   `triples` and `endgame` use exactly two threads. Parallelise by running
   several processes, as the stage 5 script does.
@@ -178,6 +185,7 @@ Do not do these without asking the author:
 - Edit or prune `results/results.csv`, or delete reports.
 - Change the status of a claim. Propose it; the author adjudicates, and the
   change gets a DECISIONS entry.
-- Choose the licence, or rename the binary, the source file or the presets.
+- Change the licence, or rename the binary, the source file or the presets.
 - Start stages 6 to 8 before stage 5 is analysed (D-020).
-- Publish anything, or contact anyone about the study.
+- Publish anything (including pushing to the public repository), or contact
+  anyone about the study.

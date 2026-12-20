@@ -64,10 +64,11 @@ struct Rules {
     // tile placed counts +1 and every tile drawn -1, so "score" means tiles.
     bool race = false;
 
-    // The rules as summarised on Wikipedia. Used for all results before the
-    // rulebook check, so it stays the default to keep them reproducible.
+    // The rules as summarised on Wikipedia. The default until D-024 and the rule
+    // set of every result logged before it; the base the other presets build on.
     static Rules wikipedia() { return Rules(); }
-    // Pressman's Tri-Ominos rulebook (US). It sets no draw limit, gives 40 for a
+    // Pressman's Tri-Ominos rulebook (US), the author's edition and the default
+    // since D-024 (main() starts from it). It sets no draw limit, gives 40 for a
     // two-sided match, and is silent on multiple hexagons (60/70 used here, the
     // only published figures). A blocked round goes to the fewest tiles.
     static Rules pressman() {
@@ -1859,6 +1860,7 @@ static void tripleExperiment(long rounds, uint64_t seed) {
     do { if (!(cond)) { std::printf("FAIL: %s\n", msg); return 1; } } while (0)
 
 static int selfTest() {
+    R = Rules::wikipedia();    // independent of the command-line default (D-024)
     gFlex = 5.0;
     gDecay = 0.5;
     buildTiles(true);
@@ -2027,7 +2029,7 @@ static void usage(const char* prog) {
         "                   (default 5 points; 1 tile in a race)\n"
         "  --decay D        planner: a tile with k places left counts 1 - D^k\n"
         "                   (default 0.5; 0 in a race)\n"
-        "  --rules NAME     wikipedia (default) | pressman | goliath | race\n"
+        "  --rules NAME     pressman (default) | wikipedia | goliath | race\n"
         "                   race: no points, first to empty their hand wins. It runs its\n"
         "                   own experiment; use --set draws=0 to draw until something fits\n"
         "  --tiles N        56 (default) or 76 (adds the mirror-image tiles)\n"
@@ -2045,6 +2047,7 @@ int main(int argc, char** argv) {
     long games = 5000, rounds = 100000;
     bool allTiles = false;
     std::vector<std::string> sets;
+    R = Rules::pressman();     // the default rule set (D-024); --rules replaces it
     for (int a = 1; a < argc; ++a) {
         const std::string arg = argv[a];
         auto next = [&]() -> std::string {

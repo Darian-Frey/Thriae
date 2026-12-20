@@ -29,7 +29,7 @@ Phases are append-only. Results for completed phases are in RESULTS.md.
 - [x] Reproducible build (D-006); the old default reproduces earlier figures exactly
 - [x] Ladder re-run under all three presets (R-01, R-02, R-03)
 **Acceptance:** Default-rule output identical before and after the refactor; ladder holds under each preset. Met.
-**Carried forward:** the author's edition is still unknown (D-005); the rule books have not been checked against physical copies (AV-001).
+**Carried forward:** the author's edition was unknown (D-005; answered 2026-12-20, Tri-Ominos, and `pressman` made the default, D-024); the rule books have not been checked against physical copies (AV-001).
 
 ## Phase 1a — The race variant
 **Goal:** Simulate the author's house variant, first to play all their tiles wins.
@@ -118,5 +118,5 @@ Phases are append-only. Results for completed phases are in RESULTS.md.
 - [ ] Check each preset against a physical rulebook (AV-001)
 - [ ] Draft: methods, tables, limits, reproducibility
 - [x] Choose a name (D-019, Thriae, 2026-12-20) and an article title (D-023)
-- [ ] Choose a licence (D-018); public repository
+- [x] Choose a licence (D-018, MIT, 2026-12-20); public repository (github.com/Darian-Frey/Thriae)
 **Acceptance:** A draft in which every figure cites a results row, and the claims it makes are all Supported.

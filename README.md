@@ -26,12 +26,12 @@ build/triominoes_sim --selftest
 build/triominoes_sim --exp ladder --games 1500 --out none
 ```
 
-The last command should print these four win rates first (see BUILD.md for the
-full regression check):
+The default rules are Pressman's Tri-Ominos (D-024). The last command should
+print these four win rates first (see BUILD.md for the full regression check):
 
 ```
-greedy   wins  62.48%      counter  wins  55.72%
-inferrer wins  57.48%      inferrer wins  53.77%
+greedy   wins  64.47%      counter  wins  57.23%
+inferrer wins  60.85%      inferrer wins  51.52%
 ```
 
 Re-run stage 5 and print its tables (results are in RESULTS.md R-12):
@@ -99,5 +99,4 @@ The documents follow the Development Documentation Standard, revision
 
 ## License
 
-Not yet chosen; see D-018. Until a licence is added, all rights are reserved by
-the author.
+MIT; see [LICENSE](LICENSE) and D-018.

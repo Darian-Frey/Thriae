@@ -13,6 +13,10 @@
 #
 # Each run is the full ladder (six head-to-heads) plus the all-greedy table,
 # under one rule variation. Roughly 2.5 minutes per run per core at 5000 games.
+#
+# Every variation is relative to the wikipedia preset, the default when stage 5
+# was run (2026-12-20). Since D-024 the default is pressman, so each run starts
+# from --rules wikipedia; the tile-set runs override it with their own --rules.
 set -e
 cd "$(dirname "$0")/.."
 GAMES=${1:-5000}
@@ -27,7 +31,7 @@ g++ -O2 -ffp-contract=off -std=c++17 -pthread -o "$BIN" src/triominoes_sim.cpp
 
 # One run per line: a name, then the options for that run.
 xargs -P "$JOBS" -L 1 sh -c \
-  'echo "start $0"; "$BIN" --exp all --games "$GAMES" --out "$OUT/$0.csv" "$@" > "$OUT/$0.txt" && echo "done  $0"' <<'RUNS'
+  'echo "start $0"; "$BIN" --exp all --games "$GAMES" --out "$OUT/$0.csv" --rules wikipedia "$@" > "$OUT/$0.txt" && echo "done  $0"' <<'RUNS'
 tiles56_wikipedia   --rules wikipedia --tiles 56
 tiles76_wikipedia   --rules wikipedia --tiles 76
 tiles56_goliath     --rules goliath --tiles 56

@@ -47,7 +47,7 @@ reader of the article who wants to reproduce a figure.
 - Any single rule overridable with `--set key=value`, recorded in the results
 - The rules in force are printed at the top of every report
 **Status:** Complete (Phase 1; `race` in Phase 1a)
-**Notes:** D-005, D-013, D-016. Known departures from the sources: SPEC.md §3.6, BUG-008. Referenced by: C-011, C-020.
+**Notes:** D-005, D-013, D-016. Known departures from the sources: SPEC.md §3.6, BUG-008. Referenced by: C-011, C-020, D-024.
 
 ### F-004 The full 76-tile set
 **Priority:** Should

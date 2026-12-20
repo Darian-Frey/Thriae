@@ -195,6 +195,24 @@ round; moving them out means exposing engine internals instead. Depends on
 IMP-001.
 **Notes.** See AV-002, AV-003, AV-005.
 
+### IMP-013: Check the planner and rollout settings under the pressman rules
+**Status:** suggested
+**Found:** 2026-12-20 (making `pressman` the default, D-024)
+**Location:** `gFlex`, `gDecay`, `gRollSamples`, `gRollWidth`, `gRollHorizon` defaults in `main()`
+**Effort:** moderate (a scan like R-09, then a fresh-seed confirmation)
+**Description.** The planner's flex 5 and decay 0.5 (D-009) and the rollout
+defaults (D-010) were chosen under the `wikipedia` rules. D-009's reversal
+condition says to retune if the rule set changes, and the default rule set has
+now changed. Under `pressman` the planner still beats greedy (63.25% ± 0.48)
+and the inferrer (52.91% ± 0.50, R-12), so the settings work, but they may not
+be the best ones.
+**Proposal.** Repeat the R-09 scan under `--rules pressman`, one process per
+setting; change a default only if a fresh-seed run confirms the gain, and only
+with the author's agreement, since it alters play.
+**Trade-offs.** Changing a default player setting changes the meaning of
+"planner" in later results; it would need a new label or a decision.
+**Notes.** See D-009, D-010, D-024. Fits stage 7 (robustness).
+
 ## Applied
 
 None recorded as improvements. Changes made during the session are in

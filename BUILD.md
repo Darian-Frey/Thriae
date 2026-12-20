@@ -36,10 +36,12 @@ build/triominoes_sim --selftest        # about 22 seconds; prints "self-test pas
 ## Regression check
 
 The simulator is deterministic. After any change that is not meant to alter
-play, these outputs must match to the last digit (AV-004).
+play, these outputs must match to the last digit (AV-004). The first four
+checks name `--rules wikipedia`, the default when they were captured; the last
+checks the current default, `pressman` (D-024).
 
 ```bash
-build/triominoes_sim --exp ladder --games 1500 --out none | grep wins
+build/triominoes_sim --rules wikipedia --exp ladder --games 1500 --out none | grep wins
 ```
 
 ```
@@ -61,7 +63,7 @@ build/triominoes_sim --rules race --games 300 --out none | sed -n '6,7p'
 ```
 
 ```bash
-build/triominoes_sim --exp rounds --hero rollout --field planner --rounds 300 --out none | sed -n '5p'
+build/triominoes_sim --rules wikipedia --exp rounds --hero rollout --field planner --rounds 300 --out none | sed -n '5p'
 ```
 
 ```
@@ -69,7 +71,7 @@ build/triominoes_sim --exp rounds --hero rollout --field planner --rounds 300 --
 ```
 
 ```bash
-build/triominoes_sim --exp endgame --hero greedy --field greedy --rounds 4000 --out none | sed -n '5,8p'
+build/triominoes_sim --rules wikipedia --exp endgame --hero greedy --field greedy --rounds 4000 --out none | sed -n '5,8p'
 ```
 
 ```
@@ -79,9 +81,25 @@ build/triominoes_sim --exp endgame --hero greedy --field greedy --rounds 4000 --
   decisions too large to solve        0.00%   (budget 300000 positions)
 ```
 
-These were captured on 2026-12-18 from the source as handed off
-(md5 `6e5ac53e8bb060583e41fb4dc4a0a5d7`). A change that is meant to alter play
-must replace them here, in the same commit, with a CHANGELOG entry saying why.
+```bash
+build/triominoes_sim --exp ladder --games 1500 --out none | grep wins
+```
+
+```
+  greedy   wins           64.47% +/- 0.87   (pure luck would be 50.00%)
+  counter  wins           57.23% +/- 0.90   (pure luck would be 50.00%)
+  inferrer wins           60.85% +/- 0.89   (pure luck would be 50.00%)
+  inferrer wins           51.52% +/- 0.91   (pure luck would be 50.00%)
+  planner  wins           62.98% +/- 0.88   (pure luck would be 50.00%)
+  planner  wins           52.60% +/- 0.91   (pure luck would be 50.00%)
+```
+
+The first four were captured on 2026-12-18 from the source as handed off
+(md5 `6e5ac53e8bb060583e41fb4dc4a0a5d7`) and reproduced exactly on 2026-12-20
+after the default changed (md5 `5cc91bfa9db35ca8da344329fc01f9fc`); the last
+was captured then, and equals what `--rules pressman` gave before the change. A
+change that is meant to alter play must replace them here, in the same commit,
+with a CHANGELOG entry saying why.
 
 ## Running experiments
 
@@ -117,8 +135,8 @@ Not applicable.
   that matters; record the compiler version and the differing figures as a new
   BUGS.md entry before doing anything else, because every logged result
   depends on this.
-- **The endgame experiment does not finish under `--rules pressman`.** Known
-  (BUG-009). Use `--budget 20000` and fewer rounds, and treat the figures as
+- **The endgame experiment does not finish under `--rules pressman`,** which is
+  also the default now (D-024). Known (BUG-009); pass `--rules wikipedia`. Use `--budget 20000` and fewer rounds, and treat the figures as
   rough.
 - **A `results.csv` appears in the repository root.** A run was made without
   `--out`. It is ignored by git; move its rows into `results/results.csv` if

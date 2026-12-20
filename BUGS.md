@@ -25,13 +25,15 @@ gives 40 points for adding a tile to a bridge, where the preset has
 `twoSide = 0`; and the preset's 150 for a triple hexagon is this project's own
 figure. Wikipedia's wording on the end of the game ("triggers one final
 round") may also differ from the simulator's rule and has not been resolved.
-**Reproduction.** `build/triominoes_sim --exp selfplay --games 10 --out none`
+**Reproduction.** `build/triominoes_sim --rules wikipedia --exp selfplay --games 10 --out none`
 prints "two sides 0, hexagons 50/100/150" in its rules line.
 **Notes.** Do not change the preset in place: every row of
 `results/results.csv` labelled `wikipedia` would then be mislabelled (the
 failure in BUG-004). Options for the author: rename the preset to something
 honest such as `baseline`; or add a faithful `wikipedia` under a new name and
-re-run. Stage 5's `two_side_40` run measures how much the difference matters.
+re-run. Stage 5's `two_side_40` run measures how much the difference matters
+(it moves no pairing by more than 0.3 points, R-12). Since D-024 the preset is no
+longer the default, which lowers the severity; most logged results still use it.
 See D-005, D-016, AV-001, C-011. Referenced by: F-003.
 
 ### BUG-009: The endgame study effectively hangs under the pressman preset
@@ -48,7 +50,8 @@ endgames start with far larger hands. Many decisions then run to the full
 leaves 34% of decisions unsolved (AV-011). A real fix needs a cheaper way to
 recognise hopeless positions, for example skipping the solver when the hands
 total more than about 14 tiles, or iterative deepening with a time limit. See
-D-012, C-010, IMP-004. Referenced by: F-010.
+D-012, C-010, IMP-004. Since `pressman` became the default (D-024),
+`--exp endgame` without `--rules` hits this bug. Referenced by: F-010.
 
 ### BUG-006: Standard errors of zero are logged where none was computed
 **Status:** open

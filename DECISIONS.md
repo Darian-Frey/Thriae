@@ -154,6 +154,10 @@ whether the author's own table follows the Pressman book on the opening, the
 draw limit, the penalty when the pool is empty and blocked rounds. Until then
 the default stays `wikipedia` and no preset is changed.
 
+**Update 2026-12-20.** The author chose `pressman` as the default; recorded as
+D-024. The rest of this decision (rules as run-time settings, presets frozen
+once used) stands.
+
 ### D-006 Build without fused multiply-add
 **Decided:** 2026-12-18
 **Recorded:** 2026-12-18
@@ -244,7 +248,7 @@ two opponents (greedy and planner) confirms a weight above 1.
 **Recorded:** 2026-12-18
 **Status:** Accepted
 **Authors:** Shane Hartley, Claude
-**Related:** F-008, C-006, C-007, AV-007, R-09, SPEC.md §4.5
+**Related:** F-008, C-006, C-007, AV-007, R-09, SPEC.md §4.5, D-024, IMP-013
 
 **Context.** The triple result suggested a general principle: play the tile
 that will be hardest to place later. The first attempt, a rule that plays the
@@ -270,7 +274,7 @@ or if a scan against the rollout player disagrees.
 **Recorded:** 2026-12-18
 **Status:** Accepted
 **Authors:** Shane Hartley, Claude
-**Related:** F-009, C-008, AV-003, AV-008, IMP-005, R-10, SPEC.md §4.6
+**Related:** F-009, C-008, AV-003, AV-008, IMP-005, R-10, SPEC.md §4.6, D-024, IMP-013
 
 **Context.** The author asked for players that think more than one move ahead
 using what has been played. The plan listed a two-move look-ahead, a rollout
@@ -390,6 +394,11 @@ author's original description, which he clarified on 2026-12-18 as "draw one
 tile and the turn passes" (BUG-005); that reading stands unless he says
 otherwise.
 
+**Confirmed 2026-12-20.** Asked directly, the author confirmed: a player who
+cannot place a tile draws one and the turn ends, even if that tile would fit.
+This is the `race` preset as it stands (`draws=1`, `playDrawn=0`); nothing
+changes and R-08's main figures are for the right game.
+
 ### D-014 Results are an append-only CSV with the configuration in each row
 **Decided:** 2026-12-18
 **Recorded:** 2026-12-18
@@ -491,10 +500,10 @@ is authoritative if they differ.
 becomes the place the tables are maintained.
 
 ### D-018 LICENSE deferred until the first public commit
-**Decided:** 2026-12-18
-**Recorded:** 2026-12-18
-**Status:** Proposed
-**Authors:** Claude (for Shane Hartley to decide)
+**Decided:** 2026-12-20
+**Recorded:** 2026-12-18 (as Proposed); accepted 2026-12-20
+**Status:** Accepted
+**Authors:** Shane Hartley (choice), Claude (options)
 **Related:** README.md
 
 **Context.** `LICENSE` is a Tier 1 document. The choice is the author's and was
@@ -506,14 +515,19 @@ not discussed.
 - **B. GPL-3.0.** Keeps derivatives open.
 - **C. Leave it unlicensed for now.** Current state.
 
-**Decision.** None yet. This entry records the Tier 1 exemption: `LICENSE` is
-absent because the choice is pending, not by oversight.
+**Decision.** The MIT licence, for the whole repository: code, documents and
+results alike (a variant of option A without the separate CC BY licence for the
+documents). Copyright 2026 Shane Hartley. `LICENSE` is at the repository root.
 
-**Consequences.** Until a licence is added the default is all rights reserved,
-which is at odds with a reproducible article.
+**Consequences.**
+- Anyone may reuse, modify and redistribute the simulator and the results with
+  the copyright notice, which suits a reproducible article.
+- The first public push (commit `f3a5a71`, 2026-12-20) went out before the
+  licence, so that one commit carries no licence of its own; the licence was
+  added in the next commit.
 
-**Reversal conditions.** Must be resolved before the first public commit; the
-exemption ends then.
+**Reversal conditions.** A venue or co-author requiring a different licence for
+the article text; the code would stay MIT.
 
 ### D-019 Project name: Thriae
 **Decided:** 2026-12-20
@@ -649,3 +663,50 @@ and skill, not a solution or a theory.
 
 **Reversal conditions.** The article's scope changes, or a venue requires a
 different form.
+
+### D-024 Pressman becomes the default rule set
+**Decided:** 2026-12-20
+**Recorded:** 2026-12-20
+**Status:** Accepted
+**Authors:** Shane Hartley (choice), Claude (implementation)
+**Related:** D-005, BUG-008, BUG-009, D-009, D-010, C-011, C-020, R-01, R-12, F-003, AV-001
+
+**Context.** D-005 kept `wikipedia` as the default until the author named his
+edition. His set is Tri-Ominos, the Pressman name (D-005, 2026-12-20). The
+`wikipedia` preset is also not faithful to its namesake (BUG-008).
+
+**Options.**
+- **A. Keep `wikipedia` as the default** and pass `--rules pressman` when
+  wanted. No change, but the default would be a rule set nobody plays.
+- **B. Make `pressman` the default without touching any preset.** `main()`
+  starts from `Rules::pressman()`; `--rules` still replaces it. Chosen.
+- **C. Change the struct defaults to the Pressman rules.** Rejected: the other
+  presets are built on those defaults, so their meaning would change (the
+  invariant behind BUG-008).
+
+**Decision.** Option B, at the author's request. The self-test now resets to
+`wikipedia` itself, so its result does not depend on the default.
+
+**Consequences.**
+- No preset changes meaning and no logged row changes: every row records its
+  preset in the `rules` column. A run with no `--rules` now gives exactly what
+  `--rules pressman` gave before (checked to the last digit on the 1 500-game
+  ladder and on the full 5 000-game ladder and table against
+  `results/stage5/tiles56_pressman.txt`).
+- Commands that relied on the old default now need `--rules wikipedia` to
+  reproduce their figures: the BUILD.md regression checks and the stage 5
+  script were updated in the same commit. BUILD.md gains a check of the new
+  default.
+- Every existing claim and result stays about the rule set it names, mostly
+  `wikipedia`; CLAIMS.md and RESULTS.md say so.
+- `--exp endgame` with no `--rules` now hits BUG-009 and does not finish; pass
+  `--rules wikipedia` or `--rules goliath`.
+- The planner and rollout defaults were tuned under `wikipedia` (D-009, D-010)
+  and are not retuned here (IMP-013).
+- D-005's reversal condition asked for the ladder under the new default. It
+  exists: R-01 (5 000 games per pairing) and the stage 5 run
+  `tiles56_pressman` (10 000, R-12).
+
+**Reversal conditions.** The author's own table turns out to differ from the
+Pressman book in a way that moves the ladder (the opening rule or the draw
+limit, C-020); then add a preset for his house rules and make that the default.

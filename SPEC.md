@@ -102,7 +102,7 @@ round.
 
 ### 3.5 Rule presets
 
-| Setting (`--set` key) | wikipedia (default) | pressman | goliath | race |
+| Setting (`--set` key) | wikipedia | pressman (default, D-024) | goliath | race |
 |---|---|---|---|---|
 | `opening` | triple | triple | random | triple |
 | `openBonus` / `zeroExtra` | 10 / 30 | 10 / 30 | 0 / 0 | 0 / 0 |
@@ -145,7 +145,7 @@ Known departures (all logged):
 The author's house variant (D-013). No points: the first player to empty their
 hand wins; if nobody can play and the pool is empty the game is a draw. A
 player who cannot play draws one tile and the turn passes, even if the tile
-fits. Internally every tile placed counts +1 and every tile drawn −1, so the
+fits (confirmed by the author 2026-12-20). Internally every tile placed counts +1 and every tile drawn −1, so the
 same players work unchanged with "score" meaning tiles. The game opens as the
 points game does, with the highest triple; the author confirmed on 2026-12-20
 that it "starts as usual" (D-013).
@@ -314,7 +314,7 @@ produced a row (IMP-006).
     --width N        rollout (default 6)
     --horizon N      rollout; 0 = to the end of the round (default 8)
     --budget N       endgame solver positions per decision (default 300000)
-    --rules NAME     wikipedia | pressman | goliath | race
+    --rules NAME     pressman (default) | wikipedia | goliath | race
     --tiles N        56 or 76
     --set KEY=VALUE  override one rule; repeatable (keys in 3.5)
     --out FILE       results CSV; 'none' to disable

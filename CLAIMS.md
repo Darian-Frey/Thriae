@@ -9,7 +9,9 @@ Status vocabulary: Proposed | Supported | Refuted | Withdrawn.
 
 Claims about the game of Triominoes as modelled in SPEC.md, established by
 simulation with the players defined there. Unless a claim says otherwise it is
-about two players, the `wikipedia` rule preset and games to 400. Every claim
+about two players, the `wikipedia` rule preset and games to 400. That was the
+simulator's default when these claims were made; the default is now `pressman`
+(D-024), which does not change any claim. Every claim
 about "skill" is relative to this project's computer players, not to human
 play and not to optimal play. Figures and their sources are in RESULTS.md
 (sections R-01 to R-12); "± x" is one standard error.
@@ -251,7 +253,7 @@ solved, and the race variant, which the solver does not cover.
 **Status:** Supported
 **Domain:** Empirical
 **Authors:** Shane Hartley, Claude (2026-12-18; no Crucible review yet)
-**Related:** F-003, D-005, AV-001, BUG-008, R-01, R-02, R-09, R-11, C-001, D-016, R-12, C-019, C-020
+**Related:** F-003, D-005, AV-001, BUG-008, R-01, R-02, R-09, R-11, C-001, D-016, R-12, C-019, C-020, D-024
 
 **Statement.** The ladder pairings run under all three presets (greedy/random,
 counter/greedy, inferrer/greedy, inferrer/counter, planner/inferrer) favour the
@@ -438,7 +440,7 @@ rises by more than three standard errors over its 56-tile figure.
 **Status:** Proposed
 **Domain:** Empirical
 **Authors:** Claude (2026-12-20, stage 5; awaiting the author)
-**Related:** C-011, D-005, F-003, R-01, R-12
+**Related:** C-011, D-005, F-003, R-01, R-12, D-024
 
 **Statement.** Of the settings that distinguish the goliath and pressman
 presets from the default, only the opening rule (goliath) and the unlimited
