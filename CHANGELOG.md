@@ -34,6 +34,14 @@ author. Stage 6 may start once they are settled (D-020).
   in `results/stage5_seed2/` as the evidence
 
 ### Changed
+- IMP-003 applied to `ladder` and `duel`: games are played on every core
+  (`--threads N`, default one per core) and summed in the original order, so
+  every figure is identical whatever the thread count. Checked at 1, 3 and 16
+  threads on all experiments, BUILD.md's regression figures, the self-test and
+  a full stage 5 run. The BUILD.md ladder check takes 2.2 s instead of 35 s;
+  a stage 5 run alone, 9 s instead of 2.5 minutes. `scripts/run_stage5.sh`
+  passes `--threads 1`, since it already runs one process per core. D-011's
+  reversal condition has partly fired; noted there for the author
 - The simulator is about 1.7 times faster for the counting players, with every
   figure unchanged: a cell's bonuses are worked out once per cell
   (`Board::cellBonus`) rather than once per tile and rotation; the counter

@@ -307,6 +307,7 @@ produced a row (IMP-006).
     --rounds N       deals for rounds, triples, endgame (default 100000)
     --players N      2 to 6 (default 2; triples and endgame are always 2)
     --seed S         base seed (default 1)
+    --threads N      threads for ladder and duel (default: one per core); no effect on results
     --weight W       counter family: value of a point denied (default 1)
     --flex W         planner (default 5; 1 in a race)
     --decay D        planner (default 0.5; 0 in a race)

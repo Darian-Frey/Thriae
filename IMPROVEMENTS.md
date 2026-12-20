@@ -49,7 +49,7 @@ Small enough that the main cost is the decision.
 lacks. Referenced by: D-003, IMP-001.
 
 ### IMP-003: Run the game experiments on all cores
-**Status:** suggested
+**Status:** applied for `ladder` and `duel` (2026-12-20); suggested for `selfplay` and the race
 **Found:** 2026-12-18 (stage 3)
 **Location:** `skillExperiment()`, `selfPlayExperiment()`, `raceExperiment()`
 **Effort:** small
@@ -62,7 +62,15 @@ accumulators, as the two-thread experiments already do; a `--threads` option.
 floating-point sums has to be fixed or the logged figures will differ in the
 last digits between machines, which is the kind of drift D-006 was adopted to
 stop.
-**Notes.** See D-011.
+**Notes.** See D-011. Applied 2026-12-20 to `skillExperiment()`, which serves
+`ladder`, `duel` and the ladder half of `all`: every game is played on a pool
+of `--threads` workers (default one per core) into its own slot, then the
+slots are added up in the original game-and-seat order, so every figure is
+identical to the bit whatever the thread count (checked at 1, 3 and 16
+threads against the previous build). The BUILD.md ladder check went from 35 s
+to 2.2 s on 16 cores. `selfPlayExperiment()` and `raceExperiment()` remain
+single-threaded: the first accumulates into a shared `Stats`, which would need
+a per-game record to merge in order.
 
 ### IMP-004: Keep the endgame transposition table across decisions
 **Status:** suggested

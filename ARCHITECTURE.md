@@ -112,9 +112,12 @@ the command line (`R`, `gLambda`, `gFlex`, `gDecay`, `gRollSamples`,
 `gRollWidth`, `gRollHorizon`, `gEndgameBudget`, `gHero`, `gField`). Nothing
 writes them after start-up except the self-test (IMP-010).
 
-**Threading.** `ladder`, `selfplay`, `duel` and the race are single-threaded.
-`rounds`, `triples` and `endgame` use two `std::thread` workers over disjoint
-seed ranges. Per-thread state (the board, the players' work tables, the
+**Threading.** `ladder` and `duel` (and the ladder half of `all`) play their
+games on `--threads` workers, one per core by default (`parallelFor()`): each
+game goes to its own slot, and the slots are summed afterwards in game and
+seat order, so results do not depend on the thread count. `selfplay` and the
+race are single-threaded. `rounds`, `triples` and `endgame` use two
+`std::thread` workers over disjoint seed ranges. Per-thread state (the board, the players' work tables, the
 solver) is `thread_local`. Results do not depend on thread scheduling because
 each worker's seeds are fixed and the merge order is fixed.
 

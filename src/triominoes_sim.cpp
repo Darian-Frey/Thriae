@@ -20,6 +20,7 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -1532,15 +1533,44 @@ static std::string tileName(int id) {
 
 // One `hero` against a table of `field` players, every seating of every seed,
 // so both strategies see the same tiles from the same seats.
+// Threads for the ladder and duel (--threads; 0 = one per processor core).
+static int gThreads = 0;
+
+// Runs job(i) for every i in [0, n) on gThreads threads. Jobs are handed out
+// one at a time, so the order they run in varies; callers must write each
+// result to its own slot and combine them afterwards in index order, which
+// keeps every figure independent of the number of threads.
+template <class Job>
+static void parallelFor(long n, const Job& job) {
+    int T = gThreads > 0 ? gThreads : (int)std::thread::hardware_concurrency();
+    T = (int)std::max(1L, std::min<long>(T, n));
+    std::atomic<long> next{0};
+    auto worker = [&]() {
+        for (long i; (i = next.fetch_add(1)) < n;) job(i);
+    };
+    std::vector<std::thread> pool;
+    for (int t = 1; t < T; ++t) pool.emplace_back(worker);
+    worker();
+    for (std::thread& t : pool) t.join();
+}
+
 static void skillExperiment(Strategy hero, Strategy field, long games, int P, uint64_t seed) {
+    // Play every game first, in parallel; then add them up in the original
+    // order (game by game, seat by seat), so the sums are the same to the bit.
+    std::vector<GameResult> played((size_t)games * P);
+    parallelFor(games * P, [&](long i) {
+        const long g = i / P;
+        const int seat = (int)(i % P);
+        std::vector<Strategy> strat(P, field);
+        strat[seat] = hero;
+        played[(size_t)i] = playGame(seed + (uint64_t)g, strat, nullptr);
+    });
     double win = 0;
     Ratio heroPts, fieldPts;  // points per round, one sample per game
     long rounds = 0, placed[2] = {0, 0}, forced[2] = {0, 0};
     for (long g = 0; g < games; ++g)
         for (int seat = 0; seat < P; ++seat) {
-            std::vector<Strategy> strat(P, field);
-            strat[seat] = hero;
-            GameResult r = playGame(seed + (uint64_t)g, strat, nullptr);
+            const GameResult& r = played[(size_t)g * P + seat];
             rounds += r.rounds;
             win += r.win[seat];
             double other = 0;
@@ -2098,6 +2128,8 @@ static void usage(const char* prog) {
         "                   the round (default 8)\n"
         "  --players N      2 to 6 (default 2; triples is always 2)\n"
         "  --seed S         base seed (default 1)\n"
+        "  --threads N      threads for ladder and duel (default: one per core); results do\n"
+        "                   not depend on it\n"
         "  --weight W       how much the counter values a point denied (default 1)\n"
         "  --flex W         how much the planner values each own tile that still fits\n"
         "                   (default 5 points; 1 tile in a race)\n"
@@ -2135,6 +2167,7 @@ int main(int argc, char** argv) {
         else if (arg == "--rounds") rounds = std::atol(next().c_str());
         else if (arg == "--players") gRun.players = std::atoi(next().c_str());
         else if (arg == "--seed") gRun.seed = std::strtoull(next().c_str(), nullptr, 10);
+        else if (arg == "--threads") gThreads = std::max(0, std::atoi(next().c_str()));
         else if (arg == "--weight") gLambda = std::atof(next().c_str());
         else if (arg == "--flex") gFlex = std::atof(next().c_str());
         else if (arg == "--decay") gDecay = std::atof(next().c_str());

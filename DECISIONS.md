@@ -327,6 +327,11 @@ for two game-level runs. The thread count is fixed at two.
 **Reversal conditions.** Revisit when the game experiments are threaded
 (IMP-003).
 
+**Note (2026-12-20).** `ladder` and `duel` are now threaded (IMP-003), so the
+reversal condition has partly fired: game-level runs of the slow players are
+about 16 times faster on 16 cores. The decision stands until the author
+revisits it.
+
 ### D-012 An exact solver for the two-player endgame
 **Decided:** 2026-12-18
 **Recorded:** 2026-12-18

@@ -113,7 +113,7 @@ reader of the article who wants to reproduce a figure.
 ### F-011 Pairing and table experiments
 **Priority:** Must
 **Acceptance:**
-- `ladder`, `duel`, `selfplay`, `all` at game level; `rounds` at round level on two threads
+- `ladder`, `duel`, `selfplay`, `all` at game level (`ladder` and `duel` on every core); `rounds` at round level on two threads
 - Win rates, points per round, "no play" rates, round statistics, per-tile stuck rates
 **Status:** Complete (Phases 0 to 3)
 **Notes:** D-011, SPEC.md §6. Referenced by: C-001, C-009, C-012, C-015.

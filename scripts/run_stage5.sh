@@ -15,11 +15,13 @@
 # (AV-007) never overwrites the seed 1 results. Game g is played from seed + g,
 # so a fresh run needs a seed far from 1, such as 100000000; seed 2 shares all
 # but one deal with seed 1 (BUG-011).
-# Each run is single-threaded, so `jobs` cores are used.
+# Each run is given one thread (--threads 1, which does not change any result),
+# so `jobs` cores are used.
 #
 # Each run is the full ladder (six head-to-heads) plus the all-greedy table,
 # under one rule variation. Roughly 1.5 minutes per run per core at 5000 games
-# (2.5 before the speed-up of 2026-12-20).
+# (2.5 before the speed-up of 2026-12-20); about 10 seconds for one run alone
+# on 16 threads.
 #
 # Every variation is relative to the wikipedia preset, the default when stage 5
 # was run (2026-12-20). Since D-024 the default is pressman, so each run starts
@@ -40,7 +42,7 @@ g++ -O2 -ffp-contract=off -std=c++17 -pthread -o "$BIN" src/triominoes_sim.cpp
 
 # One run per line: a name, then the options for that run.
 xargs -P "$JOBS" -L 1 sh -c \
-  'echo "start $0"; "$BIN" --exp all --games "$GAMES" --out "$OUT/$0.csv" --seed "$SEED" --rules wikipedia "$@" > "$OUT/$0.txt" && echo "done  $0"' <<'RUNS'
+  'echo "start $0"; "$BIN" --exp all --games "$GAMES" --out "$OUT/$0.csv" --seed "$SEED" --threads 1 --rules wikipedia "$@" > "$OUT/$0.txt" && echo "done  $0"' <<'RUNS'
 tiles56_wikipedia   --rules wikipedia --tiles 56
 tiles76_wikipedia   --rules wikipedia --tiles 76
 tiles56_goliath     --rules goliath --tiles 56

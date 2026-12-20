@@ -184,8 +184,11 @@ See ATTACK_VECTORS.md for the canonical list. The ones most likely to bite:
   it in place.
 - `--exp endgame` under `pressman`, which is now the default, does not finish
   at the default budget (BUG-009). Pass `--rules wikipedia`.
-- `--exp all`, `ladder`, `duel` and the race are single-threaded; `rounds`,
-  `triples` and `endgame` use exactly two threads. Parallelise by running
+- `ladder`, `duel` and the ladder half of `all` use every core by default
+  (`--threads N` to limit; results do not depend on it). `selfplay` and the
+  race are single-threaded; `rounds`, `triples` and `endgame` use exactly two
+  threads. When running many processes at once, as the stage 5 script does,
+  pass `--threads 1`. Parallelise the rest by running
   several processes, as the stage 5 script does.
 - Planner and rollout settings are globals, so a scan must be one process per
   setting (IMP-010).
